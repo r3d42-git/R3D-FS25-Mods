@@ -2,6 +2,7 @@
 
 from hashlib import sha256
 from html import escape
+from string import Template
 import json
 from pathlib import Path
 import re
@@ -70,7 +71,8 @@ def product(entry, out):
     if name == "FS25_R3DAnhaengerPack" and title == "R3D Anhänger-Pack":
         title = "Anhänger-Pack"
     photo = web_image(entry["image"], out / f"{name}.webp") or "triquetta.svg"
-    files = entry["files"]
+    files = entry["files"].copy()
+    files.pop("digest", None)
     subtitle = entry["description"] or "Mod für den Landwirtschafts-Simulator 25."
     specs = [files.get("tag", "In Entwicklung"), files.get("size")]
     detail, alt = photo, title
@@ -101,6 +103,66 @@ def card(mod):
             f'<div class="meta">{info}</div></a>')
 
 
+SLUGS = {
+    "FS25_R3DTrac": "r3d-trac",
+    "FS25_R3DTruck": "r3d-truck",
+    "FS25_R3DKipper": "r3d-kipper",
+    "FS25_R3DAuflieger": "r3d-sk-30",
+    "FS25_R3DAnhaengerPack": "anhaenger-pack",
+}
+
+
+def add_reader(out):
+    source = WEB.parent / "node_modules/pdfjs-dist"
+    if not source.is_dir():
+        raise RuntimeError("Bitte zuerst npm ci --omit=optional --ignore-scripts ausführen.")
+    vendor = out / "pdfjs"
+    vendor.mkdir()
+    for file in ("pdf", "pdf.worker"):
+        shutil.copyfile(source / "legacy/build" / f"{file}.min.mjs", vendor / f"{file}.js")
+    shutil.copyfile(source / "LICENSE", vendor / "LICENSE.txt")
+    for folder in ("standard_fonts", "cmaps", "wasm", "iccs"):
+        shutil.copytree(source / folder, vendor / folder)
+    for file in ("reader.js", "reader.css"):
+        shutil.copyfile(WEB / file, out / file)
+
+
+def fetch_pdf(url, target):
+    status = subprocess.check_output([
+        "curl", "--silent", "--show-error", "--location", "--proto", "=https",
+        "--retry", "2", "--max-time", "75", "--max-filesize", "95000000",
+        "-o", str(target), "-w", "%{http_code}", url,
+    ], text=True)
+    return status == "200" and target.read_bytes()[:5] == b"%PDF-"
+
+
+def manual(mod, digest, out):
+    name = mod["name"]
+    path = "handbuch/" + SLUGS.get(name, name.lower()) + "/"
+    folder = out / path
+    folder.mkdir(parents=True)
+    target = folder / "handbuch.pdf"
+    # Prefer the byte-identical tagged copy so scheduled builds do not inflate asset counters.
+    filename = mod["pdf"].rsplit("/", 1)[1]
+    raw = (f"https://raw.githubusercontent.com/r3d42-git/{name}/refs/tags/"
+           f'{quote(mod["tag"], safe="/")}/docs/{filename}')
+
+    def matches():
+        return digest == "sha256:" + sha256(target.read_bytes()).hexdigest()
+
+    if not (digest and fetch_pdf(raw, target) and matches()):
+        if not fetch_pdf(mod["pdf"], target) or (digest and not matches()):
+            raise RuntimeError(f"Handbuch für {name} stimmt nicht mit dem Release überein")
+    checksum = sha256(target.read_bytes()).hexdigest()[:16]
+    doc = Template((WEB / "manual.html").read_text(encoding="utf-8")).substitute(
+        title=escape(mod["title"]), tag=escape(mod["tag"]), checksum=checksum,
+        logo=(WEB / "triquetta.svg").read_text(encoding="utf-8"),
+        download=escape(mod["pdf"]),
+    )
+    (folder / "index.html").write_text(doc, encoding="utf-8")
+    return path
+
+
 def build(entries, target):
     if not entries:
         raise ValueError("Keine Mods für die Website")
@@ -111,15 +173,23 @@ def build(entries, target):
         for file in ("grill.webp", "triquetta.svg", "app.js", "style.css"):
             shutil.copyfile(WEB / file, out / file)
         mods = [product(entry, out) for entry in ordered]
+        if any("pdf" in mod for mod in mods):
+            add_reader(out)
+            for mod, entry in zip(mods, ordered):
+                if "pdf" in mod:
+                    mod["manual"] = manual(mod, entry["files"].get("digest"), out)
         payload = json.dumps(mods, ensure_ascii=False).replace("<", r"\u003c")
         page = (WEB / "index.html").read_text(encoding="utf-8")
         page = page.replace("__LOGO__", (WEB / "triquetta.svg").read_text(encoding="utf-8"))
         page = page.replace("__FIRST__", escape(mods[0]["hero"]))
         page = page.replace("__DATA__", payload).replace("__CARDS__", "\n".join(map(card, mods)))
+        page = page.replace('src="app.js"', f'src="app.js?v={sha256((out / "app.js").read_bytes()).hexdigest()[:12]}"')
         (out / "index.html").write_text(page, encoding="utf-8")
         digest = sha256()
-        for file in sorted(out.iterdir()):
-            digest.update(file.name.encode())
+        for file in sorted(out.rglob("*")):
+            if not file.is_file():
+                continue
+            digest.update(file.relative_to(out).as_posix().encode())
             digest.update(file.read_bytes())
         (out / "build.txt").write_text(digest.hexdigest() + "\n")
         if target.exists():

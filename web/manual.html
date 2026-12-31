@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>$title · Handbuch · R3D42</title>
+  <link rel="icon" href="../../triquetta.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../style.css">
+  <link rel="stylesheet" href="../../reader.css">
+  <script type="module" src="../../reader.js"></script>
+</head>
+<body>
+  <header class="dark">
+    <div class="frame line">
+      <a class="brand" href="../../">$logo<span class="slant">R3D42</span></a>
+      <a class="plain" href="../../#fuhrpark">← Zum Fuhrpark</a>
+    </div>
+  </header>
+  <main>
+    <div class="heading line">
+      <div>
+        <h1>$title</h1>
+        <p>Handbuch · $tag</p>
+      </div>
+      <a class="cta" id="download" href="$download">PDF laden
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M12 2v13m-6-6 6 6 6-6M4 16v5h16v-5"/>
+        </svg>
+      </a>
+    </div>
+    <div class="toolbar line" hidden>
+      <div class="tools">
+        <button id="prev" aria-label="Vorherige Seite" title="Vorherige Seite">←</button>
+        <output id="indicator" aria-live="polite"></output>
+        <button id="next" aria-label="Nächste Seite" title="Nächste Seite">→</button>
+      </div>
+      <div class="tools">
+        <button id="minus" aria-label="Verkleinern" title="Verkleinern">−</button>
+        <button id="fit" title="An Breite anpassen" aria-label="An Breite anpassen">100 %</button>
+        <button id="plus" aria-label="Vergrößern" title="Vergrößern">+</button>
+      </div>
+    </div>
+    <p id="status" role="status" hidden>Handbuch wird geladen …</p>
+    <div id="viewport" tabindex="0" aria-label="Handbuchseite" hidden></div>
+    <p class="fallback"><a href="handbuch.pdf?v=$checksum" id="original">PDF direkt öffnen</a></p>
+  </main>
+</body>
+</html>

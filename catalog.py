@@ -125,6 +125,8 @@ def release_data(name, release):
     manuals = [f for f in files if f.lower().endswith(".pdf")]
     if len(manuals) == 1:
         data["pdf"] = f'{url}/{quote(manuals[0], safe="")}'
+        asset = next(a for a in uploaded_files(release) if a["name"] == manuals[0])
+        data["digest"] = asset.get("digest")
     return data
 
 

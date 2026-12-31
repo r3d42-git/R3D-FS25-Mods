@@ -46,14 +46,14 @@ function show(mod) {
   const zip = find(".actions .cta");
   const pdf = find("#pdf");
   zip.hidden = !mod.zip;
-  pdf.hidden = !mod.pdf;
+  pdf.hidden = !mod.manual;
   if (mod.zip) {
     zip.textContent = "Mod-ZIP laden · " + mod.size;
     zip.href = mod.zip;
   } else {
     zip.removeAttribute("href");
   }
-  if (mod.pdf) pdf.href = mod.pdf;
+  if (mod.manual) pdf.href = mod.manual;
   else pdf.removeAttribute("href");
   find("#repo").href = mod.repo;
   dialog.showModal();

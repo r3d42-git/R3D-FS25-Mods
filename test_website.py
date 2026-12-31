@@ -1,4 +1,5 @@
 import json
+from hashlib import sha256
 from pathlib import Path
 import re
 from tempfile import TemporaryDirectory
@@ -35,7 +36,7 @@ class WebsiteTests(unittest.TestCase):
         candidate = release()
         candidate["published_at"] = "2026-12-30T12:00:00Z"
         api.side_effect = [candidate, None, [[candidate]]] * 2
-        with patch("website.web_image", return_value=None):
+        with patch("website.web_image", return_value=None), patch("website.manual", return_value="handbuch/fs25_neu/"), patch("website.add_reader"):
             new = catalog.collect({"FS25_Neu": repo()})
             products = self.generate([*existing, *new])
             self.assertEqual(len(products), 6)
@@ -52,6 +53,47 @@ class WebsiteTests(unittest.TestCase):
         self.assertEqual(last["size"], "2,3 MB")
         self.assertNotIn("pdf", last)
         self.assertNotIn("v2.0", self.html)
+
+    @patch("website.add_reader")
+    @patch("website.fetch_pdf")
+    def test_manual_link_and_update(self, fetch, reader):
+        def contents(url, target):
+            target.write_bytes(self.content)
+            return True
+
+        fetch.side_effect = contents
+        self.content = b"%PDF-1.6 test"
+        file = entry(files={"pdf": "https://github.com/x/test.pdf", "tag": "v1",
+                            "digest": "sha256:" + sha256(self.content).hexdigest()})
+        mod = self.generate([file])[0]
+        self.assertEqual(mod["manual"], "handbuch/fs25_neu/")
+        folder = self.out / mod["manual"]
+        self.assertEqual((folder / "handbuch.pdf").read_bytes(), self.content)
+        self.assertIn("v1", (folder / "index.html").read_text())
+        old = self.digest
+        self.content = b"%PDF-1.6 new"
+        file["files"].update(tag="v2", digest="sha256:" + sha256(self.content).hexdigest())
+        self.assertEqual(self.generate([file])[0]["manual"], mod["manual"])
+        self.assertNotEqual(old, self.digest)
+        self.assertEqual((folder / "handbuch.pdf").read_bytes(), self.content)
+        self.assertIn("v2", (folder / "index.html").read_text())
+        self.assertNotIn("manual", self.generate([entry()])[0])
+        self.assertFalse(folder.exists())
+
+    @patch("website.add_reader")
+    @patch("website.fetch_pdf")
+    def test_handbook_mismatch_preserves_site(self, fetch, reader):
+        def wrong(url, target):
+            target.write_bytes(b"wrong")
+            return True
+
+        self.generate([entry()])
+        fetch.side_effect = wrong
+        with self.assertRaises(RuntimeError):
+            self.generate([entry(files={"pdf": "https://github.com/x/test.pdf",
+                                       "tag": "v1", "digest": "sha256:wrong"})])
+        self.assertEqual(fetch.call_count, 2)
+        self.assertEqual((self.out / "build.txt").read_text(), self.digest)
 
     def test_counts_only_in_readme(self):
         entries = [entry()]

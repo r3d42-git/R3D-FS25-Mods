@@ -27,8 +27,16 @@ Die GitHub Page verwendet dieselben öffentlichen Repos und Release-Dateien wie 
 - Die Reihenfolge und Zusatzbilder der ersten fünf Mods sind in `website.py` hinterlegt. Weitere Mods übernehmen den README-Titel, die Beschreibung aus **About** und das erste passende Bild. Ohne Bild dient die Triquetta als Platzhalter.
 - Für die Filter erkennt die Seite gängige Fahrzeug- und Anhängernamen. Mit dem optionalen GitHub-Topic `fs25-vehicle` oder `fs25-trailer` lässt sich die Zuordnung vorgeben. Sonstige Mods stehen unter **Weitere**.
 - Nach einem Push auf `main` und beim manuellen Start veröffentlicht der Workflow die Seite. Beim stündlichen Lauf vergleicht er den erzeugten Stand mit der Datei `build.txt` auf der Website. Geänderte Downloadzahlen allein lösen keine neue Veröffentlichung aus.
-- Für eine lokale Vorschau werden zusätzlich `curl` und `cwebp` benötigt. `python3 catalog.py --site` erzeugt die README und den Ausgabeordner `_site` neu. Darin keine eigenen Dateien ablegen. Mit `python3 -m http.server 8000 --bind 127.0.0.1 --directory _site` lässt sich die Seite lokal unter <http://127.0.0.1:8000/> prüfen.
+- Für eine lokale Vorschau werden zusätzlich `curl`, `cwebp` und Node.js ab 22.13 mit npm benötigt. Installiere die festgelegte PDF.js-Version mit `npm ci --omit=optional --ignore-scripts`. `python3 catalog.py --site` erzeugt die README und den Ausgabeordner `_site` neu. Darin keine eigenen Dateien ablegen. Mit `python3 -m http.server 8000 --bind 127.0.0.1 --directory _site` lässt sich die Seite lokal unter <http://127.0.0.1:8000/> prüfen.
 - Nur der Inhalt von `_site` wird als Pages-Artefakt veröffentlicht. Das Layout, die Geschichte und die Triquetta liegen unter `web/`. Die Website lädt die optimierten Bilder vom eigenen Pages-Standort. Zum Aufrufen ist keine GitHub-Anmeldung nötig.
+
+## Handbücher
+
+Bei einem stabilen Release mit passender Mod-ZIP und genau einer PDF-Datei erstellt der Generator eine eigene Leseseite. Im Fuhrpark öffnet **Handbuch lesen** die Seite, **PDF laden** führt zum Original im GitHub-Release. Der Leser verwendet die mitgelieferte Version von [PDF.js](https://github.com/mozilla/pdf.js). Blättern funktioniert mit den Pfeiltasten oder den Schaltflächen. Ein Klick auf die Prozentanzeige passt die Seite wieder an die verfügbare Breite an.
+
+- Für neue Mods ist der Pfad `handbuch/<repo-name-in-kleinbuchstaben>/`. Die fünf ursprünglichen Kurzadressen stehen in `SLUGS` in `website.py`. Solange der Repo-Name gleich bleibt, bleibt auch die Adresse bei einem Versionswechsel erhalten. Mit `#seite-2` kann direkt auf eine Seite verwiesen werden.
+- Lege das PDF wie bisher im Release und möglichst zusätzlich unter `docs/` im zugehörigen Git-Tag ab. Der Generator bevorzugt diese Kopie bei identischer SHA-256-Prüfsumme. Andernfalls lädt er die veröffentlichte PDF-Datei. Ein Prüfsummenfehler verhindert den Austausch des zuletzt funktionierenden Stands.
+- Die Website liefert das PDF und den Leser selbst aus. Im Hauptkatalog werden sie erst beim Öffnen einer Handbuchseite benötigt. Ohne JavaScript oder bei Darstellungsproblemen öffnet **PDF direkt öffnen** die Datei im Browser.
 
 ## Downloadzahlen
 
