@@ -3,6 +3,7 @@
 from hashlib import sha256
 from html import escape
 from string import Template
+import handbook
 import json
 from pathlib import Path
 import re
@@ -113,16 +114,6 @@ SLUGS = {
 
 
 def add_reader(out):
-    source = WEB.parent / "node_modules/pdfjs-dist"
-    if not source.is_dir():
-        raise RuntimeError("Bitte zuerst npm ci --omit=optional --ignore-scripts ausführen.")
-    vendor = out / "pdfjs"
-    vendor.mkdir()
-    for file in ("pdf", "pdf.worker"):
-        shutil.copyfile(source / "legacy/build" / f"{file}.min.mjs", vendor / f"{file}.js")
-    shutil.copyfile(source / "LICENSE", vendor / "LICENSE.txt")
-    for folder in ("standard_fonts", "cmaps", "wasm", "iccs"):
-        shutil.copytree(source / folder, vendor / folder)
     for file in ("reader.js", "reader.css"):
         shutil.copyfile(WEB / file, out / file)
 
@@ -153,13 +144,12 @@ def manual(mod, digest, out):
     if not (digest and fetch_pdf(raw, target) and matches()):
         if not fetch_pdf(mod["pdf"], target) or (digest and not matches()):
             raise RuntimeError(f"Handbuch für {name} stimmt nicht mit dem Release überein")
-    checksum = sha256(target.read_bytes()).hexdigest()[:16]
     doc = Template((WEB / "manual.html").read_text(encoding="utf-8")).substitute(
-        title=escape(mod["title"]), tag=escape(mod["tag"]), checksum=checksum,
+        title=escape(mod["title"]), tag=escape(mod["tag"]),
         logo=(WEB / "triquetta.svg").read_text(encoding="utf-8"),
         reader_css=sha256((WEB / "reader.css").read_bytes()).hexdigest()[:12],
         reader_js=sha256((WEB / "reader.js").read_bytes()).hexdigest()[:12],
-        download=escape(mod["pdf"]),
+        download=escape(mod["pdf"]), **handbook.article(mod, target),
     )
     (folder / "index.html").write_text(doc, encoding="utf-8")
     return path

@@ -1,7 +1,0 @@
-{
-  "name": "r3d42-fuhrpark",
-  "private": true,
-  "dependencies": {
-    "pdfjs-dist": "6.5.438"
-  }
-}

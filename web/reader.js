@@ -1,105 +1,61 @@
-const get = (id) => document.getElementById(id);
-const viewport = get("viewport");
-const toolbar = document.querySelector(".toolbar");
-const status = get("status");
-const zooms = [0.6, 0.8, 1, 1.25, 1.5, 2, 2.5, 3];
-let pdf, library, pageNumber = 1, zoom = 2, sequence = 0, pending;
+const main = document.querySelector('main');
+const chapterSelect = document.querySelector('.mobile select');
+const sections = Array.from(main.querySelectorAll('article > section[id]'));
+const links = Array.from(main.querySelectorAll('.navlink'));
+const buttons = Array.from(document.querySelectorAll('[data-step]'));
+const readableBlocks = main.querySelectorAll('article p, article li, h2, h3, figure, table');
+let size = 10;
 
-function failure(error) {
-  console.error(error);
-  status.textContent = "Diese Seite konnte nicht angezeigt werden. Du kannst das PDF direkt öffnen oder herunterladen.";
-  status.hidden = false;
-  viewport.hidden = true;
-}
+function syncChapter() {
+  const edge = main.getBoundingClientRect().top + 42;
+  let current = sections[0];
 
-async function draw(reset = false) {
-  const request = ++sequence;
-  pending?.cancel();
-  try {
-    get("indicator").textContent = pageNumber + " / " + pdf.numPages;
-    get("prev").disabled = pageNumber === 1;
-    get("next").disabled = pageNumber === pdf.numPages;
-    get("minus").disabled = zoom === 0;
-    get("plus").disabled = zoom === zooms.length - 1;
-    get("fit").textContent = Math.round(100 * zooms[zoom]) + " %";
-    const page = await pdf.getPage(pageNumber);
-    if (request !== sequence) return;
-    viewport.hidden = false;
-    const scale = viewport.clientWidth * zooms[zoom] / page.getViewport({ scale: 1 }).width;
-    const view = page.getViewport({ scale });
-    const ratio = Math.min(Math.max(1.5, window.devicePixelRatio), 2,
-      Math.sqrt(10000000 / (view.width * view.height)), 4096 / Math.max(view.width, view.height));
-    const paper = document.createElement("div");
-    paper.className = "paper";
-    paper.style.width = view.width + "px";
-    paper.style.height = view.height + "px";
-    paper.style.setProperty("--total-scale-factor", scale);
-    const canvas = document.createElement("canvas");
-    canvas.width = Math.floor(view.width * ratio);
-    canvas.height = Math.floor(view.height * ratio);
-    canvas.setAttribute("aria-hidden", "true");
-    const text = document.createElement("div");
-    text.className = "textLayer";
-    paper.append(canvas, text);
-    pending = page.render({canvasContext: canvas.getContext("2d"), viewport: view,
-      transform: [ratio, 0, 0, ratio, 0, 0]});
-    await pending.promise;
-    if (request !== sequence) return;
-    pending = null;
-    const layer = new library.TextLayer({container:text, viewport:view, textContentSource:page.streamTextContent()});
-    await layer.render();
-    if (request !== sequence) return;
-    status.hidden = true;
-    // Keep the reading position inside the manual. A new page starts at the top.
-    const y = viewport.scrollTop / Math.max(1, viewport.scrollHeight);
-    const x = (viewport.scrollLeft + viewport.clientWidth / 2) / Math.max(1, viewport.scrollWidth);
-    viewport.replaceChildren(paper);
-    viewport.scrollLeft = reset ? 0 : x * viewport.scrollWidth - viewport.clientWidth / 2;
-    viewport.scrollTop = reset ? 0 : y * viewport.scrollHeight;
-    viewport.dataset.page = pageNumber;
-    viewport.dataset.zoom = zooms[zoom];
-  } catch (error) {
-    if (request === sequence) failure(error);
+  for (const section of sections) {
+    if (section.getBoundingClientRect().top > edge) break;
+    current = section;
   }
-}
 
-function turn(step) {
-  if (pageNumber + step < 1 || pageNumber + step > pdf.numPages) return;
-  pageNumber += step;
-  history.replaceState(null, "", "#seite-" + pageNumber);
-  draw(true);
-}
-
-async function start() {
-  status.hidden = false;
-  const base = new URL("../../pdfjs/", document.baseURI).href;
-  library = await import(base + "pdf.js");
-  library.GlobalWorkerOptions.workerSrc = base + "pdf.worker.js";
-  pdf = await library.getDocument({
-    url: get("original").href, isEvalSupported: false,
-    standardFontDataUrl: base + "standard_fonts/", cMapUrl: base + "cmaps/",
-    wasmUrl: base + "wasm/", iccUrl: base + "iccs/"
-  }).promise;
-  const number = Number(location.hash.match(/^#seite-(\d+)$/)?.[1]);
-  if (number >= 1 && number <= pdf.numPages) pageNumber = number;
-  get("prev").onclick = () => turn(-1);
-  get("next").onclick = () => turn(1);
-  get("minus").onclick = () => { zoom = Math.max(0, zoom - 1); draw(); };
-  get("plus").onclick = () => { zoom = Math.min(zooms.length - 1, zoom + 1); draw(); };
-  get("fit").onclick = () => { zoom = 2; draw(); };
-  document.addEventListener("keydown", (event) => {
-    if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
-    if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
-      event.preventDefault();
-      turn(event.key === "ArrowLeft" ? -1 : 1);
+  // A short chapter near the end may be visible even when it cannot reach the top.
+  if (main.scrollTop + main.clientHeight >= main.scrollHeight - 1) {
+    const target = document.querySelector(':target')?.closest('article > section[id]');
+    if (target && target.getBoundingClientRect().top < main.getBoundingClientRect().bottom
+        && target.getBoundingClientRect().bottom > edge) {
+      current = target;
     }
-  });
-  toolbar.hidden = false;
-  await draw(true);
-  let timer;
-  window.addEventListener("resize", () => {
-    clearTimeout(timer);
-    timer = setTimeout(() => draw(), 150);
-  });
+  }
+
+  if (!current) return;
+  for (const link of links) {
+    link.setAttribute('aria-current', String(link.getAttribute('href') === '#' + current.id));
+  }
+  if (chapterSelect.value !== current.id) chapterSelect.value = current.id;
 }
-start().catch(failure);
+
+function changeTypeSize(step) {
+  const top = main.getBoundingClientRect().top;
+  const anchor = Array.from(readableBlocks).find(block => block.getBoundingClientRect().bottom >= top);
+  const offset = anchor?.getBoundingClientRect().top - top;
+
+  size = Math.max(9, Math.min(14, size + step));
+  document.documentElement.style.setProperty('--read', size / 10);
+  for (const button of buttons) {
+    button.disabled = Number(button.dataset.step) > 0 ? size === 14 : size === 9;
+  }
+
+  if (anchor && offset < 30) {
+    main.scrollTop += anchor.getBoundingClientRect().top - top - offset;
+  }
+  syncChapter();
+}
+
+main.addEventListener('scroll', syncChapter, { passive: true });
+chapterSelect.addEventListener('change', () => {
+  location.hash = chapterSelect.value;
+});
+window.addEventListener('load', syncChapter);
+window.addEventListener('resize', syncChapter);
+window.addEventListener('hashchange', syncChapter);
+for (const button of buttons) {
+  button.addEventListener('click', () => changeTypeSize(Number(button.dataset.step)));
+}
+syncChapter();

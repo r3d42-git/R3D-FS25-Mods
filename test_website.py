@@ -9,6 +9,7 @@ from unittest.mock import patch
 import catalog
 from test_catalog import repo, release
 import website
+from test_handbook import sample_pdf
 
 
 def entry(name="FS25_Neu", title="Neuer Traktor", **overrides):
@@ -54,15 +55,14 @@ class WebsiteTests(unittest.TestCase):
         self.assertNotIn("pdf", last)
         self.assertNotIn("v2.0", self.html)
 
-    @patch("website.add_reader")
     @patch("website.fetch_pdf")
-    def test_manual_link_and_update(self, fetch, reader):
+    def test_manual_link_and_update(self, fetch):
         def contents(url, target):
             target.write_bytes(self.content)
             return True
 
         fetch.side_effect = contents
-        self.content = b"%PDF-1.6 test"
+        self.content = sample_pdf("Montage der ersten Serie")
         file = entry(files={"pdf": "https://github.com/x/test.pdf", "tag": "v1",
                             "digest": "sha256:" + sha256(self.content).hexdigest()})
         mod = self.generate([file])[0]
@@ -71,16 +71,24 @@ class WebsiteTests(unittest.TestCase):
         self.assertEqual((folder / "handbuch.pdf").read_bytes(), self.content)
         page = (folder / "index.html").read_text()
         self.assertIn("v1", page)
+        self.assertIn("<h2>Montage</h2>", page)
+        self.assertIn("Montage der ersten Serie", page)
+        self.assertNotIn("<canvas", page)
+        self.assertNotIn("pdfjs", page)
+        self.assertIn('id="seite-1"', page)
         for asset in ("reader.css", "reader.js"):
             version = sha256((website.WEB / asset).read_bytes()).hexdigest()[:12]
             self.assertIn(f"../../{asset}?v={version}", page)
         old = self.digest
-        self.content = b"%PDF-1.6 new"
+        self.content = sample_pdf("Neue Ausfuehrung mit vier Achsen")
         file["files"].update(tag="v2", digest="sha256:" + sha256(self.content).hexdigest())
         self.assertEqual(self.generate([file])[0]["manual"], mod["manual"])
         self.assertNotEqual(old, self.digest)
         self.assertEqual((folder / "handbuch.pdf").read_bytes(), self.content)
-        self.assertIn("v2", (folder / "index.html").read_text())
+        revised = (folder / "index.html").read_text()
+        self.assertIn("v2", revised)
+        self.assertIn("Neue Ausfuehrung mit vier Achsen", revised)
+        self.assertNotIn("erste Serie", revised)
         self.assertNotIn("manual", self.generate([entry()])[0])
         self.assertFalse(folder.exists())
 
