@@ -1,0 +1,44 @@
+# R3D · Mods für Farming Simulator 25
+
+Hier findest du meine LS25-Mods für PC und Mac. Ein Klick auf das Bild oder den Namen öffnet die ausführliche Beschreibung mit weiteren Bildern.
+
+<table>
+<thead><tr><th>Vorschau</th><th>Mod</th><th>Download</th></tr></thead>
+<tbody>
+<tr>
+<td width="220"><a href="https://github.com/r3d42-git/FS25_R3DAnhaengerPack"><img width="220" src="https://raw.githubusercontent.com/r3d42-git/FS25_R3DAnhaengerPack/main/docs/images/AnhaengerPack.png" alt="R3D Anhänger-Pack"></a></td>
+<td><a href="https://github.com/r3d42-git/FS25_R3DAnhaengerPack"><strong>R3D Anhänger-Pack</strong></a><br>Vier Dreiseitenkipper mit Tandem-, Tridem- oder Drehschemelfahrwerk für 15.000 bis 26.500 l.</td>
+<td width="170"><a href="https://github.com/r3d42-git/FS25_R3DAnhaengerPack/releases/download/v1.0.0/FS25_R3DAnhaengerPack.zip"><strong>Mod-ZIP</strong></a> (34,4&nbsp;MB)<br><a href="https://github.com/r3d42-git/FS25_R3DAnhaengerPack/releases/download/v1.0.0/R3D-Anhaenger-Pack.pdf">Handbuch (PDF)</a><br><a href="https://github.com/r3d42-git/FS25_R3DAnhaengerPack/releases/tag/v1.0.0">v1.0.0</a></td>
+</tr>
+<tr>
+<td width="220"><a href="https://github.com/r3d42-git/FS25_R3DAuflieger"><img width="220" src="https://raw.githubusercontent.com/r3d42-git/FS25_R3DAuflieger/main/docs/images/Gespann.png" alt="Lizard R3D SK 30"></a></td>
+<td><a href="https://github.com/r3d42-git/FS25_R3DAuflieger"><strong>Lizard R3D SK 30</strong></a><br>Dreiseiten-Sattelkipper für den R3D-truck und andere Sattelzugmaschinen. 30.000 oder 40.000 l.</td>
+<td width="170"><a href="https://github.com/r3d42-git/FS25_R3DAuflieger/releases/download/v1.0.0/FS25_R3DAuflieger.zip"><strong>Mod-ZIP</strong></a> (8,3&nbsp;MB)<br><a href="https://github.com/r3d42-git/FS25_R3DAuflieger/releases/download/v1.0.0/R3D-SK30.pdf">Handbuch (PDF)</a><br><a href="https://github.com/r3d42-git/FS25_R3DAuflieger/releases/tag/v1.0.0">v1.0.0</a></td>
+</tr>
+<tr>
+<td width="220"><a href="https://github.com/r3d42-git/FS25_R3DKipper"><img width="220" src="https://raw.githubusercontent.com/r3d42-git/FS25_R3DKipper/main/docs/images/Kipper.png" alt="Lizard R3D-Kipper"></a></td>
+<td><a href="https://github.com/r3d42-git/FS25_R3DKipper"><strong>Lizard R3D-Kipper</strong></a><br>Dreiseitenkipper auf zwei oder drei Achsen. Mit Bordwanderhöhung steigt das Volumen von 15.000 auf 20.000 l.</td>
+<td width="170"><a href="https://github.com/r3d42-git/FS25_R3DKipper/releases/download/v1.0.0/FS25_R3DKipper.zip"><strong>Mod-ZIP</strong></a> (27,7&nbsp;MB)<br><a href="https://github.com/r3d42-git/FS25_R3DKipper/releases/download/v1.0.0/R3D-Kipper.pdf">Handbuch (PDF)</a><br><a href="https://github.com/r3d42-git/FS25_R3DKipper/releases/tag/v1.0.0">v1.0.0</a></td>
+</tr>
+<tr>
+<td width="220"><a href="https://github.com/r3d42-git/FS25_R3DTrac"><img width="220" src="https://raw.githubusercontent.com/r3d42-git/FS25_R3DTrac/main/docs/images/Silberdistel.jpg" alt="Lizard R3D-trac"></a></td>
+<td><a href="https://github.com/r3d42-git/FS25_R3DTrac"><strong>Lizard R3D-trac</strong></a><br>Traktor mit 178 bis 320 PS, automatischem Allrad und Differenzialsperren.</td>
+<td width="170"><a href="https://github.com/r3d42-git/FS25_R3DTrac/releases/download/v1.0.0/FS25_R3DTrac.zip"><strong>Mod-ZIP</strong></a> (43,9&nbsp;MB)<br><a href="https://github.com/r3d42-git/FS25_R3DTrac/releases/download/v1.0.0/R3D-trac.pdf">Handbuch (PDF)</a><br><a href="https://github.com/r3d42-git/FS25_R3DTrac/releases/tag/v1.0.0">v1.0.0</a></td>
+</tr>
+<tr>
+<td width="220"><a href="https://github.com/r3d42-git/FS25_R3DTruck"><img width="220" src="https://raw.githubusercontent.com/r3d42-git/FS25_R3DTruck/main/docs/images/truck.png" alt="Lizard R3D-truck"></a></td>
+<td><a href="https://github.com/r3d42-git/FS25_R3DTruck"><strong>Lizard R3D-truck</strong></a><br>Sattelzugmaschine mit 600 bis 780 PS, Zugmaul, K80 und Heckzapfwelle.</td>
+<td width="170"><a href="https://github.com/r3d42-git/FS25_R3DTruck/releases/download/v1.0.1/FS25_R3DTruck.zip"><strong>Mod-ZIP</strong></a> (23,3&nbsp;MB)<br><a href="https://github.com/r3d42-git/FS25_R3DTruck/releases/download/v1.0.1/R3D-truck.pdf">Handbuch (PDF)</a><br><a href="https://github.com/r3d42-git/FS25_R3DTruck/releases/tag/v1.0.1">v1.0.1</a></td>
+</tr>
+</tbody>
+</table>
+
+## So installierst du einen Mod
+
+1. Lade die **Mod-ZIP** aus der Tabelle herunter und beende das Spiel.
+2. Lege die ZIP **ungeöffnet** in den Ordner `mods` deines LS25-Profils. Ersetze eine ältere Version derselben Datei.
+3. Aktiviere den Mod bei der Auswahl deines Spielstands.
+
+Für Fragen und Fehlerberichte öffne bitte ein Issue im jeweiligen Mod-Repository. Gib dabei die Version aus der Tabelle an.
+
+[Alle Mod-Repos](https://github.com/search?q=user%3Ar3d42-git+topic%3Ar3d-fs25-mods&type=repositories) · [So aktualisiert sich die Übersicht](AUTOMATIK.md)
