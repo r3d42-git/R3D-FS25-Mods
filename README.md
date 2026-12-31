@@ -13,9 +13,9 @@ Hier findest du meine LS25-Mods für PC und Mac. Ein Klick auf das Bild oder den
 <td width="170"><a href="https://github.com/r3d42-git/FS25_R3DAnhaengerPack/releases/download/v1.0.0/FS25_R3DAnhaengerPack.zip"><strong>Mod-ZIP</strong></a> (34,4&nbsp;MB)<br><a href="https://github.com/r3d42-git/FS25_R3DAnhaengerPack/releases/download/v1.0.0/R3D-Anhaenger-Pack.pdf">Handbuch (PDF)</a><br><a href="https://github.com/r3d42-git/FS25_R3DAnhaengerPack/releases/tag/v1.0.0">v1.0.0</a><br><strong>2&nbsp;Downloads</strong></td>
 </tr>
 <tr>
-<td width="220"><a href="https://github.com/r3d42-git/FS25_R3DAuflieger"><img width="220" src="https://raw.githubusercontent.com/r3d42-git/FS25_R3DAuflieger/main/docs/images/Gespann.png" alt="Lizard R3D SK 30"></a></td>
+<td width="220"><a href="https://github.com/r3d42-git/FS25_R3DAuflieger"><img width="220" src="https://raw.githubusercontent.com/r3d42-git/FS25_R3DAuflieger/main/docs/images/Seitenaufdruck.png" alt="Lizard R3D SK 30"></a></td>
 <td><a href="https://github.com/r3d42-git/FS25_R3DAuflieger"><strong>Lizard R3D SK 30</strong></a><br>Dreiseiten-Sattelkipper für den R3D-truck und andere Sattelzugmaschinen. 30.000 oder 40.000 l.</td>
-<td width="170"><a href="https://github.com/r3d42-git/FS25_R3DAuflieger/releases/download/v1.0.0/FS25_R3DAuflieger.zip"><strong>Mod-ZIP</strong></a> (8,3&nbsp;MB)<br><a href="https://github.com/r3d42-git/FS25_R3DAuflieger/releases/download/v1.0.0/R3D-SK30.pdf">Handbuch (PDF)</a><br><a href="https://github.com/r3d42-git/FS25_R3DAuflieger/releases/tag/v1.0.0">v1.0.0</a><br><strong>2&nbsp;Downloads</strong></td>
+<td width="170"><a href="https://github.com/r3d42-git/FS25_R3DAuflieger/releases/download/v1.0.1/FS25_R3DAuflieger.zip"><strong>Mod-ZIP</strong></a> (8,7&nbsp;MB)<br><a href="https://github.com/r3d42-git/FS25_R3DAuflieger/releases/download/v1.0.1/R3D-SK30.pdf">Handbuch (PDF)</a><br><a href="https://github.com/r3d42-git/FS25_R3DAuflieger/releases/tag/v1.0.1">v1.0.1</a><br><strong>2&nbsp;Downloads</strong></td>
 </tr>
 <tr>
 <td width="220"><a href="https://github.com/r3d42-git/FS25_R3DKipper"><img width="220" src="https://raw.githubusercontent.com/r3d42-git/FS25_R3DKipper/main/docs/images/Kipper.png" alt="Lizard R3D-Kipper"></a></td>
