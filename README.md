@@ -15,7 +15,7 @@ Hier findest du meine LS25-Mods für PC und Mac. Ein Klick auf das Bild oder den
 <tr>
 <td width="220"><a href="https://github.com/r3d42-git/FS25_R3DAuflieger"><img width="220" src="https://raw.githubusercontent.com/r3d42-git/FS25_R3DAuflieger/main/docs/images/Traktorzug.png" alt="Lizard R3D SK 30 + TD 20"></a></td>
 <td><a href="https://github.com/r3d42-git/FS25_R3DAuflieger"><strong>Lizard R3D SK 30 + TD 20</strong></a><br>Dreiseiten-Sattelkipper mit 30.000 oder 40.000 l für Sattelzugmaschinen. Mit dem Tandem-Dolly auch am Traktor einsetzbar.</td>
-<td width="170"><a href="https://github.com/r3d42-git/FS25_R3DAuflieger/releases/download/v1.1.0/FS25_R3DAuflieger.zip"><strong>Mod-ZIP</strong></a> (12,2&nbsp;MB)<br><a href="https://github.com/r3d42-git/FS25_R3DAuflieger/releases/download/v1.1.0/R3D-SK30.pdf">Handbuch (PDF)</a><br><a href="https://github.com/r3d42-git/FS25_R3DAuflieger/releases/tag/v1.1.0">v1.1.0</a><br><strong>7&nbsp;Downloads</strong></td>
+<td width="170"><a href="https://github.com/r3d42-git/FS25_R3DAuflieger/releases/download/v1.1.0/FS25_R3DAuflieger.zip"><strong>Mod-ZIP</strong></a> (12,2&nbsp;MB)<br><a href="https://github.com/r3d42-git/FS25_R3DAuflieger/releases/download/v1.1.0/R3D-SK30.pdf">Handbuch (PDF)</a><br><a href="https://github.com/r3d42-git/FS25_R3DAuflieger/releases/tag/v1.1.0">v1.1.0</a><br><strong>11&nbsp;Downloads</strong></td>
 </tr>
 <tr>
 <td width="220"><a href="https://github.com/r3d42-git/FS25_R3DKipper"><img width="220" src="https://raw.githubusercontent.com/r3d42-git/FS25_R3DKipper/main/docs/images/Kipper.png" alt="Lizard R3D-Kipper"></a></td>
