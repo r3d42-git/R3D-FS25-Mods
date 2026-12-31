@@ -18,7 +18,7 @@ ROOT = Path(__file__).resolve().parent
 NOTES = {
     "FS25_R3DTrac": "Traktor mit 178 bis 320 PS, automatischem Allrad und Differenzialsperren.",
     "FS25_R3DTruck": "Sattelzugmaschine mit 600 bis 780 PS, Zugmaul, K80 und Heckzapfwelle.",
-    "FS25_R3DAuflieger": "Dreiseiten-Sattelkipper für den R3D-truck und andere Sattelzugmaschinen. 30.000 oder 40.000 l.",
+    "FS25_R3DAuflieger": "Dreiseiten-Sattelkipper mit 30.000 oder 40.000 l für Sattelzugmaschinen. Mit dem Tandem-Dolly auch am Traktor einsetzbar.",
     "FS25_R3DKipper": "Dreiseitenkipper auf zwei oder drei Achsen. Mit Bordwanderhöhung steigt das Volumen von 15.000 auf 20.000 l.",
     "FS25_R3DAnhaengerPack": "Vier Dreiseitenkipper mit Tandem-, Tridem- oder Drehschemelfahrwerk für 15.000 bis 26.500 l.",
 }
