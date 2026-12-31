@@ -69,7 +69,11 @@ class WebsiteTests(unittest.TestCase):
         self.assertEqual(mod["manual"], "handbuch/fs25_neu/")
         folder = self.out / mod["manual"]
         self.assertEqual((folder / "handbuch.pdf").read_bytes(), self.content)
-        self.assertIn("v1", (folder / "index.html").read_text())
+        page = (folder / "index.html").read_text()
+        self.assertIn("v1", page)
+        for asset in ("reader.css", "reader.js"):
+            version = sha256((website.WEB / asset).read_bytes()).hexdigest()[:12]
+            self.assertIn(f"../../{asset}?v={version}", page)
         old = self.digest
         self.content = b"%PDF-1.6 new"
         file["files"].update(tag="v2", digest="sha256:" + sha256(self.content).hexdigest())

@@ -50,17 +50,12 @@ async function draw(reset = false) {
     await layer.render();
     if (request !== sequence) return;
     status.hidden = true;
-    // Keep the first visible line below the sticky toolbar when zooming.
-    const oldPage = viewport.getBoundingClientRect();
-    const hiddenHeight = toolbar.offsetHeight - oldPage.top;
-    const fraction = reset ? 0 : hiddenHeight / Math.max(1, oldPage.height);
+    // Keep the reading position inside the manual. A new page starts at the top.
+    const y = viewport.scrollTop / Math.max(1, viewport.scrollHeight);
     const x = (viewport.scrollLeft + viewport.clientWidth / 2) / Math.max(1, viewport.scrollWidth);
     viewport.replaceChildren(paper);
     viewport.scrollLeft = reset ? 0 : x * viewport.scrollWidth - viewport.clientWidth / 2;
-    if (hiddenHeight > 0) {
-      const current = viewport.getBoundingClientRect();
-      window.scrollBy({top: current.top + fraction * current.height - toolbar.offsetHeight, behavior: "instant"});
-    }
+    viewport.scrollTop = reset ? 0 : y * viewport.scrollHeight;
     viewport.dataset.page = pageNumber;
     viewport.dataset.zoom = zooms[zoom];
   } catch (error) {

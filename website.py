@@ -157,6 +157,8 @@ def manual(mod, digest, out):
     doc = Template((WEB / "manual.html").read_text(encoding="utf-8")).substitute(
         title=escape(mod["title"]), tag=escape(mod["tag"]), checksum=checksum,
         logo=(WEB / "triquetta.svg").read_text(encoding="utf-8"),
+        reader_css=sha256((WEB / "reader.css").read_bytes()).hexdigest()[:12],
+        reader_js=sha256((WEB / "reader.js").read_bytes()).hexdigest()[:12],
         download=escape(mod["pdf"]),
     )
     (folder / "index.html").write_text(doc, encoding="utf-8")

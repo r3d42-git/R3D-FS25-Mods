@@ -6,8 +6,8 @@
   <title>$title · Handbuch · R3D42</title>
   <link rel="icon" href="../../triquetta.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../../style.css">
-  <link rel="stylesheet" href="../../reader.css">
-  <script type="module" src="../../reader.js"></script>
+  <link rel="stylesheet" href="../../reader.css?v=$reader_css">
+  <script type="module" src="../../reader.js?v=$reader_js"></script>
 </head>
 <body>
   <header class="dark">
@@ -41,7 +41,7 @@
       </div>
     </div>
     <p id="status" role="status" hidden>Handbuch wird geladen …</p>
-    <div id="viewport" tabindex="0" aria-label="Handbuchseite" hidden></div>
+    <div id="viewport" role="region" tabindex="0" aria-label="Handbuchseite" hidden></div>
     <p class="fallback"><a href="handbuch.pdf?v=$checksum" id="original">PDF direkt öffnen</a></p>
   </main>
 </body>
