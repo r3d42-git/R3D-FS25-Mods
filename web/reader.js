@@ -3,11 +3,11 @@ const chapterSelect = document.querySelector('.mobile select');
 const sections = Array.from(main.querySelectorAll('article > section[id]'));
 const links = Array.from(main.querySelectorAll('.navlink'));
 const buttons = Array.from(document.querySelectorAll('[data-step]'));
-const readableBlocks = main.querySelectorAll('article p, article li, h2, h3, figure, table');
+const readingInset = 42;
 let size = 10;
 
-function syncChapter() {
-  const edge = main.getBoundingClientRect().top + 42;
+function currentChapter() {
+  const edge = main.getBoundingClientRect().top + readingInset;
   let current = sections[0];
 
   for (const section of sections) {
@@ -24,6 +24,11 @@ function syncChapter() {
     }
   }
 
+  return current;
+}
+
+function syncChapter() {
+  const current = currentChapter();
   if (!current) return;
   for (const link of links) {
     link.setAttribute('aria-current', String(link.getAttribute('href') === '#' + current.id));
@@ -33,8 +38,14 @@ function syncChapter() {
 
 function changeTypeSize(step) {
   const top = main.getBoundingClientRect().top;
-  const anchor = Array.from(readableBlocks).find(block => block.getBoundingClientRect().bottom >= top);
-  const offset = anchor?.getBoundingClientRect().top - top;
+  const chapter = currentChapter();
+  if (!chapter) return;
+  // At a chapter jump the first heading sits below the reading line.
+  // Hold the section itself there, or the visible block further down the page.
+  const block = Array.from(chapter.querySelectorAll('p, li, h2, h3, figure, table'))
+    .find(el => el.getBoundingClientRect().bottom > top);
+  const anchor = block && block.getBoundingClientRect().top <= top + readingInset ? block : chapter;
+  const offset = anchor.getBoundingClientRect().top - top;
 
   size = Math.max(9, Math.min(14, size + step));
   document.documentElement.style.setProperty('--read', size / 10);
@@ -42,7 +53,11 @@ function changeTypeSize(step) {
     button.disabled = Number(button.dataset.step) > 0 ? size === 14 : size === 9;
   }
 
-  if (anchor && offset < 30) {
+  // Reuse the CSS jump position (allowing pixel rounding) even when a short
+  // chapter has been pushed down by the end of the document.
+  if (anchor === chapter && Math.round(offset) >= parseFloat(getComputedStyle(chapter).scrollMarginTop)) {
+    chapter.scrollIntoView({block: 'start'});
+  } else {
     main.scrollTop += anchor.getBoundingClientRect().top - top - offset;
   }
   syncChapter();
