@@ -10,7 +10,7 @@ Hier findest du meine LS25-Mods für PC und Mac. Ein Klick auf das Bild oder den
 <tr>
 <td width="220"><a href="https://github.com/r3d42-git/FS25_R3DAnhaengerPack"><img width="220" src="https://raw.githubusercontent.com/r3d42-git/FS25_R3DAnhaengerPack/main/docs/images/AnhaengerPack.png" alt="R3D Anhänger-Pack"></a></td>
 <td><a href="https://github.com/r3d42-git/FS25_R3DAnhaengerPack"><strong>R3D Anhänger-Pack</strong></a><br>Vier Dreiseitenkipper mit Tandem-, Tridem- oder Drehschemelfahrwerk für 15.000 bis 26.500 l.</td>
-<td width="170"><a href="https://github.com/r3d42-git/FS25_R3DAnhaengerPack/releases/download/v1.0.0/FS25_R3DAnhaengerPack.zip"><strong>Mod-ZIP</strong></a> (34,4&nbsp;MB)<br><a href="https://github.com/r3d42-git/FS25_R3DAnhaengerPack/releases/download/v1.0.0/R3D-Anhaenger-Pack.pdf">Handbuch (PDF)</a><br><a href="https://github.com/r3d42-git/FS25_R3DAnhaengerPack/releases/tag/v1.0.0">v1.0.0</a><br><strong>2&nbsp;Downloads</strong></td>
+<td width="170"><a href="https://github.com/r3d42-git/FS25_R3DAnhaengerPack/releases/download/v1.0.1/FS25_R3DAnhaengerPack.zip"><strong>Mod-ZIP</strong></a> (34,4&nbsp;MB)<br><a href="https://github.com/r3d42-git/FS25_R3DAnhaengerPack/releases/download/v1.0.1/R3D-Anhaenger-Pack.pdf">Handbuch (PDF)</a><br><a href="https://github.com/r3d42-git/FS25_R3DAnhaengerPack/releases/tag/v1.0.1">v1.0.1</a><br><strong>2&nbsp;Downloads</strong></td>
 </tr>
 <tr>
 <td width="220"><a href="https://github.com/r3d42-git/FS25_R3DAuflieger"><img width="220" src="https://raw.githubusercontent.com/r3d42-git/FS25_R3DAuflieger/main/docs/images/Traktorzug.png" alt="Lizard R3D SK 30 + TD 20"></a></td>
