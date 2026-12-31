@@ -177,7 +177,7 @@ def render(entries):
     table = "\n".join(row for _, row in sorted(rows))
     return f"""# R3D · Mods für Farming Simulator 25
 
-[Zum Fuhrpark von R3D42](https://r3d42-git.github.io/R3D-FS25-Mods/)
+[Zum Fuhrpark von R3D42](https://ls25.r3d42.eu/)
 
 Hier findest du meine LS25-Mods für PC und Mac. Ein Klick auf das Bild oder den Namen öffnet die ausführliche Beschreibung mit weiteren Bildern.
 

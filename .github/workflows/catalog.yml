@@ -62,7 +62,7 @@ jobs:
       - name: Website mit dem veröffentlichten Stand vergleichen
         id: compare
         run: |
-          url="https://r3d42-git.github.io/R3D-FS25-Mods/build.txt"
+          url="https://ls25.r3d42.eu/build.txt"
           if [[ "$GITHUB_EVENT_NAME" == schedule ]] &&
              curl -fsS --max-time 20 "$url" | cmp -s - _site/build.txt; then
             echo "Die Website ist aktuell."

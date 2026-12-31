@@ -10,7 +10,7 @@ Nach dem Upload der Release-Dateien im lokalen Klon dieser Übersicht ausführen
 ./aktualisieren
 ```
 
-Der Befehl ergänzt bei allen passenden Mods die fehlenden Topics `fs25`, `ls25`, `farming-simulator-25` und `r3d-fs25-mods`. Vorhandene Topics bleiben erhalten. Anschließend startet er die [Aktualisierung auf GitHub](https://github.com/r3d42-git/R3D-FS25-Mods/actions/workflows/catalog.yml). Der Lauf aktualisiert die Online-Übersicht und veröffentlicht die [Website](https://r3d42-git.github.io/R3D-FS25-Mods/). Prüfe dort im Fuhrpark die Version, die ZIP und das Handbuch des Mods. Mit `git pull --ff-only` lässt sich danach die lokale Kopie nachziehen.
+Der Befehl ergänzt bei allen passenden Mods die fehlenden Topics `fs25`, `ls25`, `farming-simulator-25` und `r3d-fs25-mods`. Vorhandene Topics bleiben erhalten. Anschließend startet er die [Aktualisierung auf GitHub](https://github.com/r3d42-git/R3D-FS25-Mods/actions/workflows/catalog.yml). Der Lauf aktualisiert die Online-Übersicht und veröffentlicht die [Website](https://ls25.r3d42.eu/). Prüfe dort im Fuhrpark die Version, die ZIP und das Handbuch des Mods. Mit `git pull --ff-only` lässt sich danach die lokale Kopie nachziehen.
 
 ## Was automatisch erscheint
 
