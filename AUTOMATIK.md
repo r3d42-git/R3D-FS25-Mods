@@ -20,6 +20,12 @@ Der Befehl ergänzt bei allen passenden Mods die fehlenden Topics `fs25`, `ls25`
 - Maßgeblich ist das neueste von GitHub als **Latest** geführte stabile Release. Die spielbare ZIP muss wie das Repo heißen, etwa `FS25_Beispiel.zip`. Genau eine PDF-Datei im Release erscheint als Handbuch. Ohne passende ZIP bleibt der Eintrag ohne Download.
 - Die README wird vollständig generiert. Für Änderungen am Aufbau bearbeite `catalog.py`. Mit `python3 catalog.py` lässt sich die Übersicht lokal erzeugen. Die Tests laufen offline mit `python3 -m unittest -v`.
 
+## Downloadzahlen
+
+Bei jedem Lauf summiert die Übersicht pro Mod den GitHub-Zähler `download_count` für alle noch verfügbaren, vollständig hochgeladenen Dateien namens `<Repositoryname>.zip` in stabilen Releases. Der Downloadlink führt weiterhin nur zur aktuellen Version. Handbücher, Prüfsummen, andere Archive, Entwürfe und Vorabversionen zählen nicht mit.
+
+Ein Mod mit veröffentlichter ZIP beginnt bei **0 Downloads**. Ohne veröffentlichte ZIP bleibt der Zähler ausgeblendet. Mehrere Downloads derselben Person und Testdownloads können mitzählen. Wenn eine Datei gelöscht oder ersetzt wird, kann die Summe sinken.
+
 ## Zeitplan und Rechte
 
 GitHub Actions prüft stündlich zur Minute 17 und schreibt nur bei Änderungen in dieses Repository. Der Zeitplan kann sich bei hoher Auslastung verzögern. Über **Actions → Mod-Übersicht aktualisieren → Run workflow** lässt sich der Lauf auch manuell starten.

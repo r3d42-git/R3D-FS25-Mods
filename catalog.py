@@ -86,14 +86,32 @@ def details(repo):
     return title, image, release
 
 
+def uploaded_files(release):
+    return [asset for asset in release["assets"]
+            if asset["state"] == "uploaded" and asset["size"] > 0]
+
+
+def download_count(name):
+    pages = api(f"repos/{OWNER}/{name}/releases?per_page=100", pages=True)
+    # A release can move between pages while new versions are published.
+    counts = {}
+    for page in pages:
+        for release in page:
+            if release["draft"] or release["prerelease"]:
+                continue
+            for asset in uploaded_files(release):
+                if asset["name"] == name + ".zip":
+                    counts[asset["id"]] = asset["download_count"]
+    return sum(counts.values()) if counts else None
+
+
 def downloads(name, release):
     if not release or release["draft"] or release["prerelease"]:
         return "Noch keine stabile Version"
     base = f"https://github.com/{OWNER}/{name}/releases"
     tag = release["tag_name"]
     version = f'<a href="{base}/tag/{quote(tag, safe="")}">{html.escape(tag)}</a>'
-    files = {a["name"]: a["size"] for a in release["assets"]
-             if a["state"] == "uploaded" and a["size"] > 0}
+    files = {a["name"]: a["size"] for a in uploaded_files(release)}
     package = name + ".zip"
     if package not in files:
         return version + "<br>Mod-ZIP ausstehend"
@@ -111,13 +129,19 @@ def render(mods):
     rows = []
     for name, repo in mods.items():
         title, image, release = details(repo)
+        links = downloads(name, release)
+        count = download_count(name)
+        if count is not None:
+            number = f"{count:,}".replace(",", ".")
+            label = "Download" if count == 1 else "Downloads"
+            links += f"<br><strong>{number}&nbsp;{label}</strong>"
         description = NOTES.get(name) or repo.get("description") or ""
         url = f"https://github.com/{OWNER}/{name}"
         title = html.escape(title)
         preview = f'<a href="{url}"><img width="220" src="{image}" alt="{title}"></a>' if image else ""
         row = (f'<tr>\n<td width="220">{preview}</td>\n'
                f'<td><a href="{url}"><strong>{title}</strong></a><br>{html.escape(description)}</td>\n'
-               f'<td width="170">{downloads(name, release)}</td>\n</tr>')
+               f'<td width="170">{links}</td>\n</tr>')
         rows.append((title.casefold().removeprefix("lizard "), row))
     table = "\n".join(row for _, row in sorted(rows))
     return f"""# R3D · Mods für Farming Simulator 25
@@ -130,6 +154,8 @@ Hier findest du meine LS25-Mods für PC und Mac. Ein Klick auf das Bild oder den
 {table}
 </tbody>
 </table>
+
+Die Zahlen zeigen, wie oft die jeweilige Mod-ZIP über alle stabilen Versionen hinweg heruntergeladen wurde. Sie werden stündlich aktualisiert.
 
 ## So installierst du einen Mod
 

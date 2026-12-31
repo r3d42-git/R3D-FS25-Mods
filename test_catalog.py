@@ -13,8 +13,8 @@ def repo(name="FS25_Neu", **kwargs):
 
 def release():
     return dict(tag_name="v2.0", draft=False, prerelease=False, assets=[
-        dict(name=name, size=1_200_000, state="uploaded")
-        for name in ("FS25_Neu.zip", "Handbuch 2.pdf", "Source.zip")])
+        dict(name=name, size=1_200_000, state="uploaded", id=i, download_count=1)
+        for i, name in enumerate(("FS25_Neu.zip", "Handbuch 2.pdf", "Source.zip"))])
 
 
 class CatalogTests(unittest.TestCase):
@@ -35,19 +35,57 @@ class CatalogTests(unittest.TestCase):
     @patch("catalog.api")
     def test_new_mod(self, api):
         source = "# Neuer <Mod>\n![Bild](docs/images/Im Feld.png)"
-        api.side_effect = [release(), {"content": base64.b64encode(source.encode())}]
+        api.side_effect = [release(), {"content": base64.b64encode(source.encode())}, [[release()]]]
         page = c.render({"FS25_Neu": repo()})
         for item in ("Neuer &lt;Mod&gt;", "A &amp; B", "/main/docs/images/Im%20Feld.png",
-                     "/v2.0/FS25_Neu.zip", "/v2.0/Handbuch%202.pdf", "1,2&nbsp;MB"):
+                     "/v2.0/FS25_Neu.zip", "/v2.0/Handbuch%202.pdf", "1,2&nbsp;MB", "1&nbsp;Download</strong>"):
             self.assertIn(item, page)
         self.assertNotIn("Source.zip", page)
 
-    @patch("catalog.api", return_value=None)
+    @patch("catalog.api", side_effect=[None, None, [[]]])
     def test_before_release(self, api):
         page = c.render({"FS25_Neu": repo()})
         self.assertIn("<strong>Neu</strong>", page)
         self.assertNotIn("/download/", page)
         self.assertNotIn("<img", page)
+        self.assertNotIn("&nbsp;Download", page)
+
+    @patch("catalog.api")
+    def test_count_all_pages_without_double_counting_or_changing_latest(self, api):
+        latest = release()
+        old = release()
+        old["tag_name"] = "v1.0"
+        old["assets"][0].update(id=42, download_count=1233)
+        api.side_effect = [latest, None, [[latest], [latest, old]]]
+        page = c.render({"FS25_Neu": repo()})
+        api.assert_called_with("repos/r3d42-git/FS25_Neu/releases?per_page=100", pages=True)
+        self.assertIn("1.234&nbsp;Downloads", page)
+        self.assertIn("/v2.0/FS25_Neu.zip", page)
+        self.assertNotIn("/v1.0/", page)
+
+    @patch("catalog.api")
+    def test_only_complete_stable_mod_zips(self, api):
+        excluded = [dict(release(), draft=True), dict(release(), prerelease=True)]
+        for change in ({"state": "starter"}, {"name": "other.zip"}, {"size": 0}):
+            candidate = release()
+            candidate["assets"][0].update(change)
+            excluded.append(candidate)
+        api.return_value = [excluded]
+        self.assertIsNone(c.download_count("FS25_Neu"))
+
+    @patch("catalog.api")
+    def test_counter_refresh_and_zero(self, api):
+        candidate = release()
+        api.side_effect = [candidate, None, [[candidate]]] * 2
+        candidate["assets"][0]["download_count"] = 0
+        self.assertIn("0&nbsp;Downloads", c.render({"FS25_Neu": repo()}))
+        candidate["assets"][0]["download_count"] = 7
+        self.assertIn("7&nbsp;Downloads", c.render({"FS25_Neu": repo()}))
+
+    @patch("catalog.api", side_effect=[release(), None, RuntimeError("API failure")])
+    def test_failed_counter_request_aborts_render(self, api):
+        with self.assertRaises(RuntimeError):
+            c.render({"FS25_Neu": repo()})
 
     def test_unavailable_assets(self):
         for state in ("draft", "prerelease"):
