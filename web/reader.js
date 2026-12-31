@@ -15,8 +15,6 @@ function failure(error) {
 async function draw(reset = false) {
   const request = ++sequence;
   pending?.cancel();
-  const x = (viewport.scrollLeft + viewport.clientWidth / 2) / Math.max(1, viewport.scrollWidth);
-  const y = viewport.scrollTop / Math.max(1, viewport.scrollHeight);
   try {
     get("indicator").textContent = pageNumber + " / " + pdf.numPages;
     get("prev").disabled = pageNumber === 1;
@@ -52,9 +50,17 @@ async function draw(reset = false) {
     await layer.render();
     if (request !== sequence) return;
     status.hidden = true;
+    // Keep the first visible line below the sticky toolbar when zooming.
+    const oldPage = viewport.getBoundingClientRect();
+    const hiddenHeight = toolbar.offsetHeight - oldPage.top;
+    const fraction = reset ? 0 : hiddenHeight / Math.max(1, oldPage.height);
+    const x = (viewport.scrollLeft + viewport.clientWidth / 2) / Math.max(1, viewport.scrollWidth);
     viewport.replaceChildren(paper);
     viewport.scrollLeft = reset ? 0 : x * viewport.scrollWidth - viewport.clientWidth / 2;
-    viewport.scrollTop = reset ? 0 : y * viewport.scrollHeight;
+    if (hiddenHeight > 0) {
+      const current = viewport.getBoundingClientRect();
+      window.scrollBy({top: current.top + fraction * current.height - toolbar.offsetHeight, behavior: "instant"});
+    }
     viewport.dataset.page = pageNumber;
     viewport.dataset.zoom = zooms[zoom];
   } catch (error) {
@@ -66,7 +72,6 @@ function turn(step) {
   if (pageNumber + step < 1 || pageNumber + step > pdf.numPages) return;
   pageNumber += step;
   history.replaceState(null, "", "#seite-" + pageNumber);
-  if (toolbar.getBoundingClientRect().top <= 1) toolbar.parentElement.querySelector(".heading").scrollIntoView();
   draw(true);
 }
 
