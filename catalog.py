@@ -1,6 +1,7 @@
 """Generate the public FS25 catalogue, or request a refresh after a release."""
 
 import base64
+from datetime import date
 import html
 import json
 import re
@@ -105,39 +106,67 @@ def download_count(name):
     return sum(counts.values()) if counts else None
 
 
-def downloads(name, release):
+def release_data(name, release):
     if not release or release["draft"] or release["prerelease"]:
-        return "Noch keine stabile Version"
+        return {}
     base = f"https://github.com/{OWNER}/{name}/releases"
     tag = release["tag_name"]
-    version = f'<a href="{base}/tag/{quote(tag, safe="")}">{html.escape(tag)}</a>'
+    encoded = quote(tag, safe="")
+    data = {"tag": tag, "release": f"{base}/tag/{encoded}"}
+    if release.get("published_at"):
+        data["date"] = date.fromisoformat(release["published_at"][:10]).strftime("%d.%m.%Y")
     files = {a["name"]: a["size"] for a in uploaded_files(release)}
     package = name + ".zip"
     if package not in files:
-        return version + "<br>Mod-ZIP ausstehend"
-    url = f'{base}/download/{quote(tag, safe="")}'
-    size = f"{files[package] / 1_000_000:.1f}".replace(".", ",")
-    links = [f'<a href="{url}/{package}"><strong>Mod-ZIP</strong></a> ({size}&nbsp;MB)']
+        return data
+    url = f"{base}/download/{encoded}"
+    data["zip"] = f"{url}/{package}"
+    data["size"] = f"{files[package] / 1_000_000:.1f}".replace(".", ",") + " MB"
     manuals = [f for f in files if f.lower().endswith(".pdf")]
     if len(manuals) == 1:
-        links.append(f'<a href="{url}/{quote(manuals[0], safe="")}">Handbuch (PDF)</a>')
+        data["pdf"] = f'{url}/{quote(manuals[0], safe="")}'
+    return data
+
+
+def downloads(data):
+    if not data:
+        return "Noch keine stabile Version"
+    version = f'<a href="{data["release"]}">{html.escape(data["tag"])}</a>'
+    if "zip" not in data:
+        return version + "<br>Mod-ZIP ausstehend"
+    size = data["size"].replace(" ", "&nbsp;")
+    links = [f'<a href="{data["zip"]}"><strong>Mod-ZIP</strong></a> ({size})']
+    if "pdf" in data:
+        links.append(f'<a href="{data["pdf"]}">Handbuch (PDF)</a>')
     links.append(version)
     return "<br>".join(links)
 
 
-def render(mods):
-    rows = []
+def collect(mods):
+    entries = []
     for name, repo in mods.items():
         title, image, release = details(repo)
-        links = downloads(name, release)
-        count = download_count(name)
+        entries.append({
+            "name": name, "title": title, "image": image,
+            "branch": repo["default_branch"], "topics": repo.get("topics", []),
+            "description": NOTES.get(name) or repo.get("description") or "",
+            "repo": f"https://github.com/{OWNER}/{name}",
+            "files": release_data(name, release), "count": download_count(name),
+        })
+    return entries
+
+
+def render(entries):
+    rows = []
+    for entry in entries:
+        image, count = entry["image"], entry["count"]
+        links = downloads(entry["files"])
         if count is not None:
             number = f"{count:,}".replace(",", ".")
             label = "Download" if count == 1 else "Downloads"
             links += f"<br><strong>{number}&nbsp;{label}</strong>"
-        description = NOTES.get(name) or repo.get("description") or ""
-        url = f"https://github.com/{OWNER}/{name}"
-        title = html.escape(title)
+        description, url = entry["description"], entry["repo"]
+        title = html.escape(entry["title"])
         preview = f'<a href="{url}"><img width="220" src="{image}" alt="{title}"></a>' if image else ""
         row = (f'<tr>\n<td width="220">{preview}</td>\n'
                f'<td><a href="{url}"><strong>{title}</strong></a><br>{html.escape(description)}</td>\n'
@@ -145,6 +174,8 @@ def render(mods):
         rows.append((title.casefold().removeprefix("lizard "), row))
     table = "\n".join(row for _, row in sorted(rows))
     return f"""# R3D · Mods für Farming Simulator 25
+
+[Zum Fuhrpark von R3D42](https://r3d42-git.github.io/R3D-FS25-Mods/)
 
 Hier findest du meine LS25-Mods für PC und Mac. Ein Klick auf das Bild oder den Namen öffnet die ausführliche Beschreibung mit weiteren Bildern.
 
@@ -172,7 +203,11 @@ Für Fragen und Fehlerberichte öffne bitte ein Issue im jeweiligen Mod-Reposito
 if __name__ == "__main__":
     if sys.argv[1:] == ["--publish"]:
         publish(discover())
-    elif not sys.argv[1:]:
-        (ROOT / "README.md").write_text(render(discover()), encoding="utf-8")
+    elif sys.argv[1:] in ([], ["--site"]):
+        entries = collect(discover())
+        if sys.argv[1:]:
+            from website import build
+            build(entries, ROOT / "_site")
+        (ROOT / "README.md").write_text(render(entries), encoding="utf-8")
     else:
-        sys.exit("Aufruf: python3 catalog.py [--publish]")
+        sys.exit("Aufruf: python3 catalog.py [--publish | --site]")

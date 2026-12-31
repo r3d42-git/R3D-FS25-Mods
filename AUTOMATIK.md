@@ -10,7 +10,7 @@ Nach dem Upload der Release-Dateien im lokalen Klon dieser Übersicht ausführen
 ./aktualisieren
 ```
 
-Der Befehl ergänzt bei allen passenden Mods die fehlenden Topics `fs25`, `ls25`, `farming-simulator-25` und `r3d-fs25-mods`. Vorhandene Topics bleiben erhalten. Anschließend startet er die [Aktualisierung auf GitHub](https://github.com/r3d42-git/R3D-FS25-Mods/actions/workflows/catalog.yml). Der Lauf aktualisiert die Online-Übersicht. Mit `git pull --ff-only` lässt sich danach die lokale Kopie nachziehen.
+Der Befehl ergänzt bei allen passenden Mods die fehlenden Topics `fs25`, `ls25`, `farming-simulator-25` und `r3d-fs25-mods`. Vorhandene Topics bleiben erhalten. Anschließend startet er die [Aktualisierung auf GitHub](https://github.com/r3d42-git/R3D-FS25-Mods/actions/workflows/catalog.yml). Der Lauf aktualisiert die Online-Übersicht und veröffentlicht die [Website](https://r3d42-git.github.io/R3D-FS25-Mods/). Prüfe dort im Fuhrpark die Version, die ZIP und das Handbuch des Mods. Mit `git pull --ff-only` lässt sich danach die lokale Kopie nachziehen.
 
 ## Was automatisch erscheint
 
@@ -19,6 +19,16 @@ Der Befehl ergänzt bei allen passenden Mods die fehlenden Topics `fs25`, `ls25`
 - Neue Mods übernehmen den Beschreibungstext aus dem GitHub-Feld **About**. Kürzere Texte lassen sich optional in `NOTES` in `catalog.py` hinterlegen.
 - Maßgeblich ist das neueste von GitHub als **Latest** geführte stabile Release. Die spielbare ZIP muss wie das Repo heißen, etwa `FS25_Beispiel.zip`. Genau eine PDF-Datei im Release erscheint als Handbuch. Ohne passende ZIP bleibt der Eintrag ohne Download.
 - Die README wird vollständig generiert. Für Änderungen am Aufbau bearbeite `catalog.py`. Mit `python3 catalog.py` lässt sich die Übersicht lokal erzeugen. Die Tests laufen offline mit `python3 -m unittest -v`.
+
+## Website
+
+Die GitHub Page verwendet dieselben öffentlichen Repos und Release-Dateien wie die README. Ein neues Repo braucht keinen Eintrag im Quellcode. Solange die Mod-ZIP fehlt, zeigt die Detailansicht den Entwicklungsstand und den Link zum Repo. Die Website zeigt Version und Dateigröße. Downloadzahlen stehen nur in der README.
+
+- Die Reihenfolge und Zusatzbilder der ersten fünf Mods sind in `website.py` hinterlegt. Weitere Mods übernehmen den README-Titel, die Beschreibung aus **About** und das erste passende Bild. Ohne Bild dient die Triquetta als Platzhalter.
+- Für die Filter erkennt die Seite gängige Fahrzeug- und Anhängernamen. Mit dem optionalen GitHub-Topic `fs25-vehicle` oder `fs25-trailer` lässt sich die Zuordnung vorgeben. Sonstige Mods stehen unter **Weitere**.
+- Nach einem Push auf `main` und beim manuellen Start veröffentlicht der Workflow die Seite. Beim stündlichen Lauf vergleicht er den erzeugten Stand mit der Datei `build.txt` auf der Website. Geänderte Downloadzahlen allein lösen keine neue Veröffentlichung aus.
+- Für eine lokale Vorschau werden zusätzlich `curl` und `cwebp` benötigt. `python3 catalog.py --site` erzeugt die README und den Ausgabeordner `_site` neu. Darin keine eigenen Dateien ablegen. Mit `python3 -m http.server 8000 --bind 127.0.0.1 --directory _site` lässt sich die Seite lokal unter <http://127.0.0.1:8000/> prüfen.
+- Nur der Inhalt von `_site` wird als Pages-Artefakt veröffentlicht. Das Layout, die Geschichte und die Triquetta liegen unter `web/`. Die Website lädt die optimierten Bilder vom eigenen Pages-Standort. Zum Aufrufen ist keine GitHub-Anmeldung nötig.
 
 ## Downloadzahlen
 

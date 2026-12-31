@@ -1,11 +1,12 @@
 name: Mod-Übersicht aktualisieren
 on:
+  push:
+    branches: [main]
   schedule:
     - cron: '17 * * * *'
   workflow_dispatch:
 
-permissions:
-  contents: write
+permissions: {}
 
 concurrency:
   group: mod-catalog
@@ -15,20 +16,33 @@ jobs:
   update:
     if: github.repository == 'r3d42-git/R3D-FS25-Mods' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 12
+    permissions:
+      contents: write
+    outputs:
+      deploy: ${{ steps.compare.outputs.deploy }}
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           ref: main
-      - name: Übersicht erzeugen
+      - name: Bildkonverter installieren
+        run: |
+          if ! command -v cwebp >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y --no-install-recommends webp
+          fi
+      - name: Übersicht und Website erzeugen
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           git switch -c update/mod-katalog
-          python3 catalog.py
+          python3 catalog.py --site
       - name: Übersicht prüfen
         run: |
           python3 -m unittest -v
+          node --check web/app.js
+          test -s _site/index.html
+          test -s _site/build.txt
           git add README.md
           git diff --cached --check
       - name: Änderungen übernehmen
@@ -44,3 +58,34 @@ jobs:
           git merge --ff-only update/mod-katalog
           git push origin main
           git branch -d update/mod-katalog
+      - name: Website mit dem veröffentlichten Stand vergleichen
+        id: compare
+        run: |
+          url="https://r3d42-git.github.io/R3D-FS25-Mods/build.txt"
+          if [[ "$GITHUB_EVENT_NAME" == schedule ]] &&
+             curl -fsS --max-time 20 "$url" | cmp -s - _site/build.txt; then
+            echo "Die Website ist aktuell."
+          else
+            echo "deploy=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Website für GitHub Pages bereitstellen
+        if: steps.compare.outputs.deploy == 'true'
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: _site
+
+  deploy:
+    needs: update
+    if: needs.update.outputs.deploy == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Website veröffentlichen
+        id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

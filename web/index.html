@@ -1,0 +1,76 @@
+<!doctype html><html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>R3D42 · Mods für den Landwirtschafts-Simulator 25</title>
+
+<meta name="description" content="R3D42-Mods für den Landwirtschafts-Simulator 25. Traktoren, LKW und Anhänger für PC und Mac mit Mod-ZIPs und Handbüchern.">
+<link rel="icon" href="triquetta.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script defer src="app.js"></script>
+</head>
+<body id="oben"><svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute;width:0;height:0" aria-hidden="true"><defs>
+<symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="go" viewBox="0 0 24 24"><path d="M3 12h18m-8-8 8 8-8 8" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linejoin="round"/></symbol>
+<symbol id="plus" viewBox="0 0 24 24"><path d="M3 12h18M12 3v18" stroke="currentColor" stroke-width="2"/></symbol></defs></svg>
+<header class="dark">
+<div class="frame line">
+<a class="brand" href="#oben">__LOGO__<span class="slant">R3D42</span></a>
+<nav aria-label="Hauptnavigation">
+<a href="#fuhrpark">Fuhrpark</a>
+<a href="#installation" id="how">Installation</a>
+<a href="#geschichte">Über mich</a>
+<a href="https://github.com/r3d42-git/R3D-FS25-Mods" aria-label="GitHub" target="_blank" rel="noopener"><span>GitHub</span><svg aria-hidden="true"><use href="#out"/></svg></a></nav></div></header>
+<main>
+<div class="dark">
+<section hidden class="hero" aria-label="Vorgestellte Mods">
+<div class="visual">
+<div class="stage">
+<img id="vehicle" fetchpriority="high" src="__FIRST__" alt=""></div></div>
+<div class="intro" aria-live="polite"><h1></h1>
+<p></p>
+<div class="specs"></div>
+<button class="cta" id="show">Mod ansehen <svg aria-hidden="true"><use href="#out"/></svg></button></div>
+<div class="controls line">
+<div class="counter">
+<div class="track"><span></span></div><span id="position"></span></div>
+<div class="arrows">
+<button aria-label="Vorheriger Mod"><svg><use href="#go"/></svg></button>
+<button aria-label="Nächster Mod"><svg><use href="#go"/></svg></button></div></div></section></div>
+<section class="frame" id="fuhrpark">
+<div class="section-head line">
+<h2>Fuhrpark</h2>
+<div hidden class="filters" role="group" aria-label="Fuhrpark filtern">
+<button aria-pressed="true">Alle</button>
+<button aria-pressed="false">Fahrzeuge</button>
+<button aria-pressed="false">Anhänger</button>
+<button aria-pressed="false">Weitere</button></div></div>
+<div class="grid">
+__CARDS__
+</div>
+<details id="installation"><summary><span class="slant">Installation</span><svg aria-hidden="true"><use href="#plus"/></svg></summary><ol>
+<li>Wähle einen Mod aus und lade die ZIP für PC oder Mac herunter.</li>
+<li>Beende den Landwirtschafts-Simulator 25. Lege die ZIP ungeöffnet in den Ordner <strong>mods</strong> deines Spielprofils. Ersetze bei einem Update die bisherige Datei.</li>
+<li>Aktiviere den Mod bei der Auswahl deines Spielstands.</li></ol></details></section>
+<section class="dark" id="geschichte">
+<div class="frame story">
+<img loading="lazy" src="grill.webp" alt="Die silberne Triquetta am Kühlergrill des R3D-trac">
+<div>
+<h2>Vom Editor zum R3D-trac</h2>
+<p>Eigentlich wollte ich nur den GIANTS Editor auf dem Mac nutzen. Also habe ich mit Codex SST angefangen, ihn im Cleanroom-Verfahren nachzubauen. Der Editor heißt Feldwerk und ist noch in Arbeit.</p>
+<p>Ich wollte ausprobieren, ob ich mit Feldwerk einen Traktor ins Spiel bekomme. Aus diesem ersten Test wurde der R3D-trac, mein erster eigener Mod für LS25. Sogar die Triquetta von meinem Notizbuch hat es an seinen Kühlergrill geschafft.</p>
+<p>Ich bin kein Modder im herkömmlichen Sinn. Ich beschreibe, was ich mir vorstelle, probiere es im Spiel aus und tüftle mit Codex weiter, bis es sich richtig anfühlt. So habe ich das Vibe-Modding für mich entdeckt.</p></div></div></section></main>
+<dialog aria-labelledby="modal-title">
+<button class="close" aria-label="Schließen"><svg><use href="#plus"/></svg></button>
+<img id="detailpic" alt="">
+<div class="sheet">
+<h2 id="modal-title"></h2>
+<div class="meta"></div>
+<p></p>
+<div class="actions">
+<a class="cta"></a>
+<a class="plain" id="pdf" target="_blank" rel="noopener">Handbuch (PDF) <svg><use href="#out"/></svg></a>
+<a class="plain" id="repo" target="_blank" rel="noopener">GitHub <svg><use href="#out"/></svg></a></div></div></dialog>
+<script type="application/json" id="mods">__DATA__</script>
+</body>
+</html>
