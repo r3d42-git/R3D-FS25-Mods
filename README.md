@@ -25,7 +25,7 @@ Hier findest du meine LS25-Mods für PC und Mac. Ein Klick auf das Bild oder den
 <tr>
 <td width="220"><a href="https://github.com/r3d42-git/FS25_R3DTrac"><img width="220" src="https://raw.githubusercontent.com/r3d42-git/FS25_R3DTrac/main/docs/images/TRIORD.png" alt="TRIORD R3D-trac"></a></td>
 <td><a href="https://github.com/r3d42-git/FS25_R3DTrac"><strong>TRIORD R3D-trac</strong></a><br>Traktor mit 178 bis 320 PS, automatischem Allrad und Differenzialsperren.</td>
-<td width="170"><a href="https://github.com/r3d42-git/FS25_R3DTrac/releases/download/v1.1.0/FS25_R3DTrac.zip"><strong>Mod-ZIP</strong></a> (44,0&nbsp;MB)<br><a href="https://github.com/r3d42-git/FS25_R3DTrac/releases/download/v1.1.0/R3D-trac.pdf">Handbuch (PDF)</a><br><a href="https://github.com/r3d42-git/FS25_R3DTrac/releases/tag/v1.1.0">v1.1.0</a><br><strong>9&nbsp;Downloads</strong></td>
+<td width="170"><a href="https://github.com/r3d42-git/FS25_R3DTrac/releases/download/v1.1.0/FS25_R3DTrac.zip"><strong>Mod-ZIP</strong></a> (44,0&nbsp;MB)<br><a href="https://github.com/r3d42-git/FS25_R3DTrac/releases/download/v1.1.0/R3D-trac.pdf">Handbuch (PDF)</a><br><a href="https://github.com/r3d42-git/FS25_R3DTrac/releases/tag/v1.1.0">v1.1.0</a><br><strong>10&nbsp;Downloads</strong></td>
 </tr>
 <tr>
 <td width="220"><a href="https://github.com/r3d42-git/FS25_R3DTruck"><img width="220" src="https://raw.githubusercontent.com/r3d42-git/FS25_R3DTruck/main/docs/images/TRIORD.png" alt="TRIORD R3D-truck"></a></td>
