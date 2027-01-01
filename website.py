@@ -20,7 +20,7 @@ FEATURES = {
         "Cockpit.jpg", "Fahrerplatz mit analogen Instrumenten und Triquetta am Lenkrad"),
     "FS25_R3DTruck": (
         "Vom Feld zum Verkauf und mit dem Drehschemel zurück zum Hof.", ["600–780 PS", "70 km/h"],
-        "gespann.png", "R3D-truck mit rotem Auflieger"),
+        "triord-truck-sk30.webp", "R3D-truck mit dem zweiachsigen Sattelkipper R3D SK 30 in Seitenansicht, TRIORD-Embleme an Fahrertür und Bordwand"),
     "FS25_R3DKipper": (
         "Ein Dreiseitenkipper auf zwei oder drei Achsen.", ["15.000–20.000 l", "70 km/h"],
         "Dreiachser.png", "Dreiachsige Ausführung des R3D-Kippers"),
@@ -79,11 +79,15 @@ def product(entry, out):
     detail, alt = photo, title
     if name in FEATURES:
         subtitle, specs, filename, alt = FEATURES[name]
-        url = (f'https://raw.githubusercontent.com/r3d42-git/{name}/'
-               f'{quote(entry["branch"], safe="/")}/docs/images/{filename}')
-        detail = web_image(url, out / f"{name}-detail.webp") or photo
-        if detail == photo:
-            alt = title
+        if (WEB / filename).is_file():
+            shutil.copyfile(WEB / filename, out / filename)
+            detail = filename
+        else:
+            url = (f'https://raw.githubusercontent.com/r3d42-git/{name}/'
+                   f'{quote(entry["branch"], safe="/")}/docs/images/{filename}')
+            detail = web_image(url, out / f"{name}-detail.webp") or photo
+            if detail == photo:
+                alt = title
     hero, hero_alt = photo, title
     if name == "FS25_R3DAnhaengerPack" and detail != photo:
         hero, hero_alt, detail, alt = detail, alt, photo, title
@@ -146,7 +150,6 @@ def manual(mod, digest, out):
             raise RuntimeError(f"Handbuch für {name} stimmt nicht mit dem Release überein")
     doc = Template((WEB / "manual.html").read_text(encoding="utf-8")).substitute(
         title=escape(mod["title"]), tag=escape(mod["tag"]),
-        logo=(WEB / "triquetta.svg").read_text(encoding="utf-8"),
         reader_css=sha256((WEB / "reader.css").read_bytes()).hexdigest()[:12],
         reader_js=sha256((WEB / "reader.js").read_bytes()).hexdigest()[:12],
         download=escape(mod["pdf"]), **handbook.article(mod, target),
@@ -162,7 +165,7 @@ def build(entries, target):
     ordered = sorted(entries, key=lambda e: (order.get(e["name"], len(order)), e["title"].casefold()))
     with TemporaryDirectory(dir=target.parent) as tmp:
         out = Path(tmp)
-        for file in ("grill.webp", "triquetta.svg", "app.js", "style.css"):
+        for file in ("grill.webp", "triquetta.svg", "triord.svg", "app.js", "style.css"):
             shutil.copyfile(WEB / file, out / file)
         mods = [product(entry, out) for entry in ordered]
         if any("pdf" in mod for mod in mods):
@@ -172,7 +175,7 @@ def build(entries, target):
                     mod["manual"] = manual(mod, entry["files"].get("digest"), out)
         payload = json.dumps(mods, ensure_ascii=False).replace("<", r"\u003c")
         page = (WEB / "index.html").read_text(encoding="utf-8")
-        page = page.replace("__LOGO__", (WEB / "triquetta.svg").read_text(encoding="utf-8"))
+        page = page.replace('href="style.css"', f'href="style.css?v={sha256((out / "style.css").read_bytes()).hexdigest()[:12]}"')
         page = page.replace("__FIRST__", escape(mods[0]["hero"]))
         page = page.replace("__DATA__", payload).replace("__CARDS__", "\n".join(map(card, mods)))
         page = page.replace('src="app.js"', f'src="app.js?v={sha256((out / "app.js").read_bytes()).hexdigest()[:12]}"')
