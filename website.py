@@ -20,7 +20,7 @@ FEATURES = {
         "Cockpit.jpg", "Fahrerplatz mit analogen Instrumenten und Triquetta am Lenkrad"),
     "FS25_R3DTruck": (
         "Vom Feld zum Verkauf und mit dem Drehschemel zurück zum Hof.", ["600–780 PS", "70 km/h"],
-        "gespann.png", "R3D-truck mit rotem Auflieger"),
+        "r3d-truck-sk30.webp", "R3D-truck mit dem zweiachsigen Sattelkipper R3D SK 30 in Seitenansicht"),
     "FS25_R3DKipper": (
         "Ein Dreiseitenkipper auf zwei oder drei Achsen.", ["15.000–20.000 l", "70 km/h"],
         "Dreiachser.png", "Dreiachsige Ausführung des R3D-Kippers"),
@@ -79,11 +79,15 @@ def product(entry, out):
     detail, alt = photo, title
     if name in FEATURES:
         subtitle, specs, filename, alt = FEATURES[name]
-        url = (f'https://raw.githubusercontent.com/r3d42-git/{name}/'
-               f'{quote(entry["branch"], safe="/")}/docs/images/{filename}')
-        detail = web_image(url, out / f"{name}-detail.webp") or photo
-        if detail == photo:
-            alt = title
+        if (WEB / filename).is_file():
+            shutil.copyfile(WEB / filename, out / filename)
+            detail = filename
+        else:
+            url = (f'https://raw.githubusercontent.com/r3d42-git/{name}/'
+                   f'{quote(entry["branch"], safe="/")}/docs/images/{filename}')
+            detail = web_image(url, out / f"{name}-detail.webp") or photo
+            if detail == photo:
+                alt = title
     hero, hero_alt = photo, title
     if name == "FS25_R3DAnhaengerPack" and detail != photo:
         hero, hero_alt, detail, alt = detail, alt, photo, title

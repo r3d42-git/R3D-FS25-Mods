@@ -111,6 +111,15 @@ class WebsiteTests(unittest.TestCase):
         self.assertEqual(fetch.call_count, 2)
         self.assertEqual((self.out / "build.txt").read_text(), self.digest)
 
+    @patch("website.web_image", return_value="FS25_R3DTruck.webp")
+    def test_truck_detail_shows_sk30(self, image):
+        truck = self.generate([entry(name="FS25_R3DTruck", title="TRIORD R3D-truck")])[0]
+        self.assertEqual(truck["hero"], "FS25_R3DTruck.webp")
+        self.assertEqual(truck["detail"], "r3d-truck-sk30.webp")
+        self.assertIn("SK 30", truck["detailAlt"])
+        self.assertEqual((self.out / truck["detail"]).read_bytes(), (website.WEB / truck["detail"]).read_bytes())
+        image.assert_called_once()
+
     def test_counts_only_in_readme(self):
         entries = [entry()]
         self.generate(entries)
