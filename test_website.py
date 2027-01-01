@@ -115,7 +115,7 @@ class WebsiteTests(unittest.TestCase):
     def test_truck_detail_shows_sk30(self, image):
         truck = self.generate([entry(name="FS25_R3DTruck", title="TRIORD R3D-truck")])[0]
         self.assertEqual(truck["hero"], "FS25_R3DTruck.webp")
-        self.assertEqual(truck["detail"], "r3d-truck-sk30.webp")
+        self.assertEqual(truck["detail"], "triord-truck-sk30.webp")
         self.assertIn("SK 30", truck["detailAlt"])
         self.assertEqual((self.out / truck["detail"]).read_bytes(), (website.WEB / truck["detail"]).read_bytes())
         image.assert_called_once()

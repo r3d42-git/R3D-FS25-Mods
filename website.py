@@ -20,7 +20,7 @@ FEATURES = {
         "Cockpit.jpg", "Fahrerplatz mit analogen Instrumenten und Triquetta am Lenkrad"),
     "FS25_R3DTruck": (
         "Vom Feld zum Verkauf und mit dem Drehschemel zurück zum Hof.", ["600–780 PS", "70 km/h"],
-        "r3d-truck-sk30.webp", "R3D-truck mit dem zweiachsigen Sattelkipper R3D SK 30 in Seitenansicht"),
+        "triord-truck-sk30.webp", "R3D-truck mit dem zweiachsigen Sattelkipper R3D SK 30 in Seitenansicht, TRIORD-Embleme an Fahrertür und Bordwand"),
     "FS25_R3DKipper": (
         "Ein Dreiseitenkipper auf zwei oder drei Achsen.", ["15.000–20.000 l", "70 km/h"],
         "Dreiachser.png", "Dreiachsige Ausführung des R3D-Kippers"),
