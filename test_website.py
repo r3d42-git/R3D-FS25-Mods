@@ -70,6 +70,10 @@ class WebsiteTests(unittest.TestCase):
         folder = self.out / mod["manual"]
         self.assertEqual((folder / "handbuch.pdf").read_bytes(), self.content)
         page = (folder / "index.html").read_text()
+        self.assertEqual((self.out / "triord.svg").read_bytes(), (website.WEB / "triord.svg").read_bytes())
+        for html, prefix, href in [(self.html, "", "#oben"), (page, "../../", "../../")]:
+            self.assertIn(f'<a class="brand" href="{href}"><img src="{prefix}triord.svg"', html)
+            self.assertIn('alt="TRIORD"></a>', html)
         self.assertIn("v1", page)
         self.assertIn("<h2>Montage</h2>", page)
         self.assertIn("Montage der ersten Serie", page)

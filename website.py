@@ -146,7 +146,6 @@ def manual(mod, digest, out):
             raise RuntimeError(f"Handbuch für {name} stimmt nicht mit dem Release überein")
     doc = Template((WEB / "manual.html").read_text(encoding="utf-8")).substitute(
         title=escape(mod["title"]), tag=escape(mod["tag"]),
-        logo=(WEB / "triquetta.svg").read_text(encoding="utf-8"),
         reader_css=sha256((WEB / "reader.css").read_bytes()).hexdigest()[:12],
         reader_js=sha256((WEB / "reader.js").read_bytes()).hexdigest()[:12],
         download=escape(mod["pdf"]), **handbook.article(mod, target),
@@ -162,7 +161,7 @@ def build(entries, target):
     ordered = sorted(entries, key=lambda e: (order.get(e["name"], len(order)), e["title"].casefold()))
     with TemporaryDirectory(dir=target.parent) as tmp:
         out = Path(tmp)
-        for file in ("grill.webp", "triquetta.svg", "app.js", "style.css"):
+        for file in ("grill.webp", "triquetta.svg", "triord.svg", "app.js", "style.css"):
             shutil.copyfile(WEB / file, out / file)
         mods = [product(entry, out) for entry in ordered]
         if any("pdf" in mod for mod in mods):
@@ -172,7 +171,7 @@ def build(entries, target):
                     mod["manual"] = manual(mod, entry["files"].get("digest"), out)
         payload = json.dumps(mods, ensure_ascii=False).replace("<", r"\u003c")
         page = (WEB / "index.html").read_text(encoding="utf-8")
-        page = page.replace("__LOGO__", (WEB / "triquetta.svg").read_text(encoding="utf-8"))
+        page = page.replace('href="style.css"', f'href="style.css?v={sha256((out / "style.css").read_bytes()).hexdigest()[:12]}"')
         page = page.replace("__FIRST__", escape(mods[0]["hero"]))
         page = page.replace("__DATA__", payload).replace("__CARDS__", "\n".join(map(card, mods)))
         page = page.replace('src="app.js"', f'src="app.js?v={sha256((out / "app.js").read_bytes()).hexdigest()[:12]}"')

@@ -15,14 +15,12 @@ svg { width:1.15em; height:1.15em }
 .dark { color:#fff; background:var(--ink) }
 header { border-bottom:1px solid #ffffff0f }
 header .frame { height:clamp(76px,6.8vw,104px) }
-.brand { display:flex; align-items:center; gap:14px }
-.brand svg { width:52px; height:52px }
+.brand { width:clamp(160px,14vw,212px); min-width:0; margin-right:16px }
+.brand img { width:100%; height:auto }
 
 .slant,h1,h2,h3,summary { font-family:"Helvetica Neue",Arial,sans-serif; letter-spacing:-.022em; font-weight:800; line-height:1.04; transform:skew(-12deg); -webkit-text-stroke:.009em; display:inline-block }
 
-.brand .slant { font-size:clamp(30px,2.7vw,41px); letter-spacing:-.022em; transform:skew(-16deg) scaleX(1.13); transform-origin:left }
-
-nav { display:flex; align-items:center; gap:clamp(24px,3.8vw,64px); font-size:clamp(16px,1.26vw,20px); font-weight:550; letter-spacing:-.02em }
+nav { display:flex; flex-shrink:0; align-items:center; gap:clamp(24px,3.8vw,64px); font-size:clamp(16px,1.26vw,20px); font-weight:550; letter-spacing:-.02em }
 
 nav a,.cta,.plain { display:inline-flex; align-items:center; gap:.45em }
 
@@ -140,9 +138,7 @@ body:has(dialog[open]) { overflow:hidden }
 
 @media(max-width:740px) { html { --margin:6vw }
 header .frame { height:72px }
-.brand { gap:8px }
-.brand svg { height:36px; width:36px }
-.brand .slant { font-size:21px }
+.brand { width:clamp(108px,32vw,150px) }
 nav { gap:16px; font-size:14px }
 nav a:nth-child(2) { display:none }
 nav a:last-child svg { display:none }
@@ -191,8 +187,6 @@ ol { font-size:16px }
  }
 
 @media(max-width:380px) { nav { gap:10px; font-size:12px }
-.brand svg { width:31px }
-.brand .slant { font-size:19px }
 .hero .cta { padding:.86em .9em }
 .arrows button { width:40px; height:40px }
 .intro p { font-size:17px }
