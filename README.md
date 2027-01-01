@@ -15,7 +15,7 @@ Hier findest du meine LS25-Mods für PC und Mac. Ein Klick auf das Bild oder den
 <tr>
 <td width="220"><a href="https://github.com/r3d42-git/FS25_R3DAuflieger"><img width="220" src="https://raw.githubusercontent.com/r3d42-git/FS25_R3DAuflieger/main/docs/images/TRIORD.png" alt="TRIORD R3D SK 30 + TD 20"></a></td>
 <td><a href="https://github.com/r3d42-git/FS25_R3DAuflieger"><strong>TRIORD R3D SK 30 + TD 20</strong></a><br>Dreiseiten-Sattelkipper mit 30.000 oder 40.000 l für Sattelzugmaschinen. Mit dem Tandem-Dolly auch am Traktor einsetzbar.</td>
-<td width="170"><a href="https://github.com/r3d42-git/FS25_R3DAuflieger/releases/download/v1.2.1/FS25_R3DAuflieger.zip"><strong>Mod-ZIP</strong></a> (12,3&nbsp;MB)<br><a href="https://github.com/r3d42-git/FS25_R3DAuflieger/releases/download/v1.2.1/R3D-SK30.pdf">Handbuch (PDF)</a><br><a href="https://github.com/r3d42-git/FS25_R3DAuflieger/releases/tag/v1.2.1">v1.2.1</a><br><strong>20&nbsp;Downloads</strong></td>
+<td width="170"><a href="https://github.com/r3d42-git/FS25_R3DAuflieger/releases/download/v1.2.1/FS25_R3DAuflieger.zip"><strong>Mod-ZIP</strong></a> (12,3&nbsp;MB)<br><a href="https://github.com/r3d42-git/FS25_R3DAuflieger/releases/download/v1.2.1/R3D-SK30.pdf">Handbuch (PDF)</a><br><a href="https://github.com/r3d42-git/FS25_R3DAuflieger/releases/tag/v1.2.1">v1.2.1</a><br><strong>21&nbsp;Downloads</strong></td>
 </tr>
 <tr>
 <td width="220"><a href="https://github.com/r3d42-git/FS25_R3DKipper"><img width="220" src="https://raw.githubusercontent.com/r3d42-git/FS25_R3DKipper/main/docs/images/TRIORD.png" alt="TRIORD R3D-Kipper"></a></td>
