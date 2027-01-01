@@ -10,7 +10,7 @@ Hier findest du meine LS25-Mods für PC und Mac. Ein Klick auf das Bild oder den
 <tr>
 <td width="220"><a href="https://github.com/r3d42-git/FS25_R3DCenio4000"><img width="220" src="https://raw.githubusercontent.com/r3d42-git/FS25_R3DCenio4000/main/docs/images/Cenio-4000-2.png" alt="AMAZONE Cenio 4000-2 Super"></a></td>
 <td><a href="https://github.com/r3d42-git/FS25_R3DCenio4000"><strong>AMAZONE Cenio 4000-2 Super</strong></a><br>Klappbarer Anbaugrubber mit 4 m Arbeitsbreite, 13 einzeln animierten Federzinken und sechs Tiefenstufen von 5 bis 30 cm. Ab 175 PS.</td>
-<td width="170"><a href="https://github.com/r3d42-git/FS25_R3DCenio4000/releases/download/v1.0.0/FS25_R3DCenio4000.zip"><strong>Mod-ZIP</strong></a> (16,4&nbsp;MB)<br><a href="https://github.com/r3d42-git/FS25_R3DCenio4000/releases/download/v1.0.0/Cenio-4000-2.pdf">Handbuch (PDF)</a><br><a href="https://github.com/r3d42-git/FS25_R3DCenio4000/releases/tag/v1.0.0">v1.0.0</a><br><strong>0&nbsp;Downloads</strong></td>
+<td width="170"><a href="https://github.com/r3d42-git/FS25_R3DCenio4000/releases/download/v1.0.0/FS25_R3DCenio4000.zip"><strong>Mod-ZIP</strong></a> (16,4&nbsp;MB)<br><a href="https://github.com/r3d42-git/FS25_R3DCenio4000/releases/download/v1.0.0/Cenio-4000-2.pdf">Handbuch (PDF)</a><br><a href="https://github.com/r3d42-git/FS25_R3DCenio4000/releases/tag/v1.0.0">v1.0.0</a><br><strong>4&nbsp;Downloads</strong></td>
 </tr>
 <tr>
 <td width="220"><a href="https://github.com/r3d42-git/FS25_R3DAnhaengerPack"><img width="220" src="https://raw.githubusercontent.com/r3d42-git/FS25_R3DAnhaengerPack/main/docs/images/TRIORD.png" alt="TRIORD R3D Anhänger-Pack"></a></td>
