@@ -120,6 +120,14 @@ class WebsiteTests(unittest.TestCase):
         self.assertEqual((self.out / truck["detail"]).read_bytes(), (website.WEB / truck["detail"]).read_bytes())
         image.assert_called_once()
 
+    def test_brand_story(self):
+        self.generate([entry()])
+        self.assertIn('<a href="#warum-triord">Warum TRIORD?</a>', self.html)
+        self.assertEqual(self.html.count('id="warum-triord"'), 1)
+        story = self.html.split('id="warum-triord"')[1].split('</section>')[0]
+        self.assertIn("Goibniu", story)
+        self.assertIn("Erdenken. Erschaffen. Erproben.", re.sub(r"<[^>]*>", "", story))
+
     def test_counts_only_in_readme(self):
         entries = [entry()]
         self.generate(entries)
