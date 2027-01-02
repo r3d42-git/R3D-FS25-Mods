@@ -25,7 +25,7 @@ Hier findest du meine LS25-Mods für PC und Mac. Ein Klick auf das Bild oder den
 <tr>
 <td width="220"><a href="https://github.com/r3d42-git/FS25_R3DKipper"><img width="220" src="https://raw.githubusercontent.com/r3d42-git/FS25_R3DKipper/main/docs/images/TRIORD.png" alt="TRIORD R3D-Kipper"></a></td>
 <td><a href="https://github.com/r3d42-git/FS25_R3DKipper"><strong>TRIORD R3D-Kipper</strong></a><br>Dreiseitenkipper auf zwei oder drei Achsen. Mit Bordwanderhöhung steigt das Volumen von 15.000 auf 20.000 l.</td>
-<td width="170"><a href="https://github.com/r3d42-git/FS25_R3DKipper/releases/download/v1.1.1/FS25_R3DKipper.zip"><strong>Mod-ZIP</strong></a> (27,7&nbsp;MB)<br><a href="https://github.com/r3d42-git/FS25_R3DKipper/releases/download/v1.1.1/R3D-Kipper.pdf">Handbuch (PDF)</a><br><a href="https://github.com/r3d42-git/FS25_R3DKipper/releases/tag/v1.1.1">v1.1.1</a><br><strong>12&nbsp;Downloads</strong></td>
+<td width="170"><a href="https://github.com/r3d42-git/FS25_R3DKipper/releases/download/v1.1.1/FS25_R3DKipper.zip"><strong>Mod-ZIP</strong></a> (27,7&nbsp;MB)<br><a href="https://github.com/r3d42-git/FS25_R3DKipper/releases/download/v1.1.1/R3D-Kipper.pdf">Handbuch (PDF)</a><br><a href="https://github.com/r3d42-git/FS25_R3DKipper/releases/tag/v1.1.1">v1.1.1</a><br><strong>13&nbsp;Downloads</strong></td>
 </tr>
 <tr>
 <td width="220"><a href="https://github.com/r3d42-git/FS25_R3DTrac"><img width="220" src="https://raw.githubusercontent.com/r3d42-git/FS25_R3DTrac/main/docs/images/TRIORD.png" alt="TRIORD R3D-trac"></a></td>
