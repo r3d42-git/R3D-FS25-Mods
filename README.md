@@ -15,12 +15,12 @@ Hier findest du meine LS25-Mods für PC und Mac. Ein Klick auf das Bild oder den
 <tr>
 <td width="220"><a href="https://github.com/r3d42-git/FS25_R3DAnhaengerPack"><img width="220" src="https://raw.githubusercontent.com/r3d42-git/FS25_R3DAnhaengerPack/main/docs/images/TRIORD.png" alt="TRIORD R3D Anhänger-Pack"></a></td>
 <td><a href="https://github.com/r3d42-git/FS25_R3DAnhaengerPack"><strong>TRIORD R3D Anhänger-Pack</strong></a><br>Vier Dreiseitenkipper mit Tandem-, Tridem- oder Drehschemelfahrwerk für 15.000 bis 26.500 l.</td>
-<td width="170"><a href="https://github.com/r3d42-git/FS25_R3DAnhaengerPack/releases/download/v1.1.1/FS25_R3DAnhaengerPack.zip"><strong>Mod-ZIP</strong></a> (34,5&nbsp;MB)<br><a href="https://github.com/r3d42-git/FS25_R3DAnhaengerPack/releases/download/v1.1.1/R3D-Anhaenger-Pack.pdf">Handbuch (PDF)</a><br><a href="https://github.com/r3d42-git/FS25_R3DAnhaengerPack/releases/tag/v1.1.1">v1.1.1</a><br><strong>16&nbsp;Downloads</strong></td>
+<td width="170"><a href="https://github.com/r3d42-git/FS25_R3DAnhaengerPack/releases/download/v1.1.1/FS25_R3DAnhaengerPack.zip"><strong>Mod-ZIP</strong></a> (34,5&nbsp;MB)<br><a href="https://github.com/r3d42-git/FS25_R3DAnhaengerPack/releases/download/v1.1.1/R3D-Anhaenger-Pack.pdf">Handbuch (PDF)</a><br><a href="https://github.com/r3d42-git/FS25_R3DAnhaengerPack/releases/tag/v1.1.1">v1.1.1</a><br><strong>17&nbsp;Downloads</strong></td>
 </tr>
 <tr>
 <td width="220"><a href="https://github.com/r3d42-git/FS25_R3DAuflieger"><img width="220" src="https://raw.githubusercontent.com/r3d42-git/FS25_R3DAuflieger/main/docs/images/TRIORD.png" alt="TRIORD R3D SK 30 + TD 20"></a></td>
 <td><a href="https://github.com/r3d42-git/FS25_R3DAuflieger"><strong>TRIORD R3D SK 30 + TD 20</strong></a><br>Dreiseiten-Sattelkipper mit 30.000 oder 40.000 l für Sattelzugmaschinen. Mit dem Tandem-Dolly auch am Traktor einsetzbar.</td>
-<td width="170"><a href="https://github.com/r3d42-git/FS25_R3DAuflieger/releases/download/v1.2.1/FS25_R3DAuflieger.zip"><strong>Mod-ZIP</strong></a> (12,3&nbsp;MB)<br><a href="https://github.com/r3d42-git/FS25_R3DAuflieger/releases/download/v1.2.1/R3D-SK30.pdf">Handbuch (PDF)</a><br><a href="https://github.com/r3d42-git/FS25_R3DAuflieger/releases/tag/v1.2.1">v1.2.1</a><br><strong>21&nbsp;Downloads</strong></td>
+<td width="170"><a href="https://github.com/r3d42-git/FS25_R3DAuflieger/releases/download/v1.2.1/FS25_R3DAuflieger.zip"><strong>Mod-ZIP</strong></a> (12,3&nbsp;MB)<br><a href="https://github.com/r3d42-git/FS25_R3DAuflieger/releases/download/v1.2.1/R3D-SK30.pdf">Handbuch (PDF)</a><br><a href="https://github.com/r3d42-git/FS25_R3DAuflieger/releases/tag/v1.2.1">v1.2.1</a><br><strong>22&nbsp;Downloads</strong></td>
 </tr>
 <tr>
 <td width="220"><a href="https://github.com/r3d42-git/FS25_R3DKipper"><img width="220" src="https://raw.githubusercontent.com/r3d42-git/FS25_R3DKipper/main/docs/images/TRIORD.png" alt="TRIORD R3D-Kipper"></a></td>
@@ -30,12 +30,12 @@ Hier findest du meine LS25-Mods für PC und Mac. Ein Klick auf das Bild oder den
 <tr>
 <td width="220"><a href="https://github.com/r3d42-git/FS25_R3DTrac"><img width="220" src="https://raw.githubusercontent.com/r3d42-git/FS25_R3DTrac/main/docs/images/TRIORD.png" alt="TRIORD R3D-trac"></a></td>
 <td><a href="https://github.com/r3d42-git/FS25_R3DTrac"><strong>TRIORD R3D-trac</strong></a><br>Traktor mit 178 bis 320 PS, automatischem Allrad und Differenzialsperren.</td>
-<td width="170"><a href="https://github.com/r3d42-git/FS25_R3DTrac/releases/download/v1.1.1/FS25_R3DTrac.zip"><strong>Mod-ZIP</strong></a> (44,0&nbsp;MB)<br><a href="https://github.com/r3d42-git/FS25_R3DTrac/releases/download/v1.1.1/R3D-trac.pdf">Handbuch (PDF)</a><br><a href="https://github.com/r3d42-git/FS25_R3DTrac/releases/tag/v1.1.1">v1.1.1</a><br><strong>14&nbsp;Downloads</strong></td>
+<td width="170"><a href="https://github.com/r3d42-git/FS25_R3DTrac/releases/download/v1.1.1/FS25_R3DTrac.zip"><strong>Mod-ZIP</strong></a> (44,0&nbsp;MB)<br><a href="https://github.com/r3d42-git/FS25_R3DTrac/releases/download/v1.1.1/R3D-trac.pdf">Handbuch (PDF)</a><br><a href="https://github.com/r3d42-git/FS25_R3DTrac/releases/tag/v1.1.1">v1.1.1</a><br><strong>16&nbsp;Downloads</strong></td>
 </tr>
 <tr>
 <td width="220"><a href="https://github.com/r3d42-git/FS25_R3DTruck"><img width="220" src="https://raw.githubusercontent.com/r3d42-git/FS25_R3DTruck/main/docs/images/TRIORD.png" alt="TRIORD R3D-truck"></a></td>
 <td><a href="https://github.com/r3d42-git/FS25_R3DTruck"><strong>TRIORD R3D-truck</strong></a><br>Sattelzugmaschine mit 600 bis 780 PS, Zugmaul, K80 und Heckzapfwelle.</td>
-<td width="170"><a href="https://github.com/r3d42-git/FS25_R3DTruck/releases/download/v1.1.1/FS25_R3DTruck.zip"><strong>Mod-ZIP</strong></a> (23,4&nbsp;MB)<br><a href="https://github.com/r3d42-git/FS25_R3DTruck/releases/download/v1.1.1/R3D-truck.pdf">Handbuch (PDF)</a><br><a href="https://github.com/r3d42-git/FS25_R3DTruck/releases/tag/v1.1.1">v1.1.1</a><br><strong>14&nbsp;Downloads</strong></td>
+<td width="170"><a href="https://github.com/r3d42-git/FS25_R3DTruck/releases/download/v1.1.1/FS25_R3DTruck.zip"><strong>Mod-ZIP</strong></a> (23,4&nbsp;MB)<br><a href="https://github.com/r3d42-git/FS25_R3DTruck/releases/download/v1.1.1/R3D-truck.pdf">Handbuch (PDF)</a><br><a href="https://github.com/r3d42-git/FS25_R3DTruck/releases/tag/v1.1.1">v1.1.1</a><br><strong>15&nbsp;Downloads</strong></td>
 </tr>
 </tbody>
 </table>
