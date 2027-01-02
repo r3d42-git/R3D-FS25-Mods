@@ -14,7 +14,7 @@ from test_handbook import sample_pdf
 
 def entry(name="FS25_Neu", title="Neuer Traktor", **overrides):
     data = dict(name=name, title=title, description="Neue Mod", image=None, branch="main",
-                topics=[], repo="https://github.com/r3d42-git/" + name, files={}, count=42)
+                topics=[], repo="https://github.com/r3d42-git/" + name, files={})
     data.update(overrides)
     return data
 
@@ -145,7 +145,7 @@ class WebsiteTests(unittest.TestCase):
         self.assertIn("Goibniu", story)
         self.assertIn("Erdenken. Erschaffen. Erproben.", re.sub(r"<[^>]*>", "", story))
 
-    def test_counts_only_in_readme(self):
+    def test_ignore_legacy_download_counts(self):
         entries = [entry()]
         self.generate(entries)
         old = self.digest
@@ -154,7 +154,7 @@ class WebsiteTests(unittest.TestCase):
         self.assertEqual(old, self.digest)
         self.assertNotIn("Downloads", self.html)
         self.assertNotIn('"count"', self.html)
-        self.assertIn("111&nbsp;Downloads", catalog.render(entries))
+        self.assertNotIn("&nbsp;Download", catalog.render(entries))
 
     def test_unreleased_and_missing_photo(self):
         mod = self.generate([entry()])[0]

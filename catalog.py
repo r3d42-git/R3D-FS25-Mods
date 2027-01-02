@@ -110,18 +110,6 @@ def releases(name):
     return [release for page in pages for release in page if not release["draft"]]
 
 
-def download_count(name, history):
-    # A release can move between pages while new versions are published.
-    counts = {}
-    for release in history:
-        if channel(release) == "Alpha":
-            continue
-        for asset in uploaded_files(release):
-            if asset["name"] == name + ".zip":
-                counts[asset["id"]] = asset["download_count"]
-    return sum(counts.values()) if counts else None
-
-
 def release_data(name, release):
     if not release or release["draft"] or channel(release) == "Alpha":
         return {}
@@ -187,7 +175,6 @@ def collect(mods):
             "description": NOTES.get(name) or repo.get("description") or "",
             "repo": f"https://github.com/{OWNER}/{name}",
             "files": files or preview, "preview": preview if files else {},
-            "count": download_count(name, history),
         })
     return entries
 
@@ -195,14 +182,10 @@ def collect(mods):
 def render(entries):
     rows = []
     for entry in entries:
-        image, count = entry["image"], entry["count"]
+        image = entry["image"]
         links = downloads(entry["files"])
         if entry.get("preview"):
             links += "<br><br>" + downloads(entry["preview"])
-        if count is not None:
-            number = f"{count:,}".replace(",", ".")
-            label = "Download" if count == 1 else "Downloads"
-            links += f"<br><strong>{number}&nbsp;{label}</strong>"
         description, url = entry["description"], entry["repo"]
         title = html.escape(entry["title"])
         preview = f'<a href="{url}"><img width="220" src="{image}" alt="{title}"></a>' if image else ""
@@ -223,8 +206,6 @@ Hier findest du meine LS25-Mods für PC und Mac. Ein Klick auf das Bild oder den
 {table}
 </tbody>
 </table>
-
-Die Zahlen zeigen, wie oft die jeweilige Mod-ZIP über alle gelisteten Versionen einschließlich früherer Releases heruntergeladen wurde. Sie werden stündlich aktualisiert.
 
 ## So installierst du einen Mod
 
