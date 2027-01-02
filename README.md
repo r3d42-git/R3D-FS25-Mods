@@ -28,6 +28,11 @@ Hier findest du meine LS25-Mods für PC und Mac. Ein Klick auf das Bild oder den
 <td width="170"><a href="https://github.com/r3d42-git/FS25_R3DAuflieger/releases/download/v1.2.1/FS25_R3DAuflieger.zip"><strong>Mod-ZIP</strong></a> (12,3&nbsp;MB)<br><a href="https://github.com/r3d42-git/FS25_R3DAuflieger/releases/download/v1.2.1/R3D-SK30.pdf">Handbuch (PDF)</a><br><a href="https://github.com/r3d42-git/FS25_R3DAuflieger/releases/tag/v1.2.1">v1.2.1</a></td>
 </tr>
 <tr>
+<td width="220"><a href="https://github.com/r3d42-git/FS25_R3D6000"><img width="220" src="https://raw.githubusercontent.com/r3d42-git/FS25_R3D6000/main/docs/images/R3D-6000.jpg" alt="TRIORD R3D-6000"></a></td>
+<td><a href="https://github.com/r3d42-git/FS25_R3D6000"><strong>TRIORD R3D-6000</strong></a><br>Kompakte Direktsämaschine für LS25 mit 6 m Arbeitsbreite, 30 Doppelscheibenscharen und optionaler Düngung. Ab 165 PS.</td>
+<td width="170"><a href="https://github.com/r3d42-git/FS25_R3D6000/releases/download/v1.0.0/FS25_R3D6000.zip"><strong>Mod-ZIP</strong></a> (10,7&nbsp;MB)<br><a href="https://github.com/r3d42-git/FS25_R3D6000/releases/download/v1.0.0/R3D-6000.pdf">Handbuch (PDF)</a><br><a href="https://github.com/r3d42-git/FS25_R3D6000/releases/tag/v1.0.0">v1.0.0</a></td>
+</tr>
+<tr>
 <td width="220"><a href="https://github.com/r3d42-git/FS25_R3DKipper"><img width="220" src="https://raw.githubusercontent.com/r3d42-git/FS25_R3DKipper/main/docs/images/TRIORD.png" alt="TRIORD R3D-Kipper"></a></td>
 <td><a href="https://github.com/r3d42-git/FS25_R3DKipper"><strong>TRIORD R3D-Kipper</strong></a><br>Dreiseitenkipper auf zwei oder drei Achsen. Mit Bordwanderhöhung steigt das Volumen von 15.000 auf 20.000 l.</td>
 <td width="170"><a href="https://github.com/r3d42-git/FS25_R3DKipper/releases/download/v1.1.1/FS25_R3DKipper.zip"><strong>Mod-ZIP</strong></a> (27,7&nbsp;MB)<br><a href="https://github.com/r3d42-git/FS25_R3DKipper/releases/download/v1.1.1/R3D-Kipper.pdf">Handbuch (PDF)</a><br><a href="https://github.com/r3d42-git/FS25_R3DKipper/releases/tag/v1.1.1">v1.1.1</a></td>
