@@ -15,7 +15,7 @@ Hier findest du meine LS25-Mods für PC und Mac. Ein Klick auf das Bild oder den
 <tr>
 <td width="220"><a href="https://github.com/r3d42-git/FS25_R3DCondor9002"><img width="220" src="https://raw.githubusercontent.com/r3d42-git/FS25_R3DCondor9002/main/docs/images/Heckfeld.png" alt="AMAZONE Condor 9002-2TC"></a></td>
 <td><a href="https://github.com/r3d42-git/FS25_R3DCondor9002"><strong>AMAZONE Condor 9002-2TC</strong></a><br>AMAZONE Condor 9002-2TC für LS25 · 9 m Direktsaat · Die Beta ist bereits funktionsfähig und einsatzbereit. Wir arbeiten weiter an der Maschine.</td>
-<td width="170"><strong>Beta</strong> · <a href="https://github.com/r3d42-git/FS25_R3DCondor9002/releases/tag/v0.9.0beta">v0.9.0beta</a><br><a href="https://github.com/r3d42-git/FS25_R3DCondor9002/releases/download/v0.9.0beta/FS25_R3DCondor9002.zip"><strong>Mod-ZIP</strong></a> (27,4&nbsp;MB)<br><a href="https://github.com/r3d42-git/FS25_R3DCondor9002/releases/download/v0.9.0beta/Condor-9002-2TC.pdf">Handbuch (PDF)</a><br><strong>0&nbsp;Downloads</strong></td>
+<td width="170"><strong>Beta</strong> · <a href="https://github.com/r3d42-git/FS25_R3DCondor9002/releases/tag/v0.9.0beta">v0.9.0beta</a><br><a href="https://github.com/r3d42-git/FS25_R3DCondor9002/releases/download/v0.9.0beta/FS25_R3DCondor9002.zip"><strong>Mod-ZIP</strong></a> (27,4&nbsp;MB)<br><a href="https://github.com/r3d42-git/FS25_R3DCondor9002/releases/download/v0.9.0beta/Condor-9002-2TC.pdf">Handbuch (PDF)</a><br><strong>2&nbsp;Downloads</strong></td>
 </tr>
 <tr>
 <td width="220"><a href="https://github.com/r3d42-git/FS25_R3DAnhaengerPack"><img width="220" src="https://raw.githubusercontent.com/r3d42-git/FS25_R3DAnhaengerPack/main/docs/images/TRIORD.png" alt="TRIORD R3D Anhänger-Pack"></a></td>
