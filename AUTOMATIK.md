@@ -1,10 +1,12 @@
 # Einen Mod aufnehmen
 
-Ein öffentliches, eigenes Repository unter `r3d42-git` mit dem Präfix `FS25_` genügt. Die Übersicht berücksichtigt auch Mods ohne Topics. Private, archivierte und deaktivierte Repos sowie Forks bleiben außen vor.
+Ein öffentliches, eigenes Repository unter `r3d42-git` mit dem Präfix `FS25_` genügt. Die Übersicht berücksichtigt auch Mods ohne Topics. Private, archivierte und deaktivierte Repos sowie Forks bleiben außen vor. Reine Alpha-Repos werden übersprungen.
 
 ## Beim Veröffentlichen
 
-Nach dem Upload der Release-Dateien im lokalen Klon dieser Übersicht ausführen. Dafür werden Python ab 3.9 und eine aktuelle GitHub CLI mit Anmeldung als `r3d42-git` benötigt.
+Der Autor legt vor der Veröffentlichung die Stufe fest. Stabile Versionen und öffentliche Vorabversionen einschließlich Betas gehören in die Übersicht und den Fuhrpark. Alpha bleibt im Mod-Repo. Bei Vorabversionen den GitHub-Schalter „Pre-release“ setzen und Beta bzw. Alpha im Tag oder Titel kennzeichnen, etwa `v0.9.0beta`. Entwürfe bleiben unsichtbar.
+
+Nach dem Upload der Release-Dateien einer stabilen Version oder öffentlichen Vorabversion außer Alpha im lokalen Klon dieser Übersicht ausführen. Dafür werden Python ab 3.9 und eine aktuelle GitHub CLI mit Anmeldung als `r3d42-git` benötigt.
 
 ```sh
 ./aktualisieren
@@ -17,7 +19,7 @@ Der Befehl ergänzt bei allen passenden Mods die fehlenden Topics `fs25`, `ls25`
 - Der Titel stammt aus der ersten Überschrift mit `#` in der README. Ohne Überschrift dient der Repo-Name ohne Präfix als Titel.
 - Die Vorschau verwendet das erste Markdown-Bild wie `![Mein Mod](docs/images/Mod.png)` im Standardbranch. Unterstützt werden PNG, JPEG und WebP.
 - Neue Mods übernehmen den Beschreibungstext aus dem GitHub-Feld **About**. Kürzere Texte lassen sich optional in `NOTES` in `catalog.py` hinterlegen.
-- Maßgeblich ist das neueste von GitHub als **Latest** geführte stabile Release. Die spielbare ZIP muss wie das Repo heißen, etwa `FS25_Beispiel.zip`. Genau eine PDF-Datei im Release erscheint als Handbuch. Ohne passende ZIP bleibt der Eintrag ohne Download.
+- Die von GitHub als **Latest** geführte stabile Version bleibt der Hauptdownload. Eine später veröffentlichte Beta oder andere Vorabversion mit passender ZIP erscheint zusätzlich mit eigener Kennzeichnung und eigenem Handbuch. Ohne stabile Version ist die neueste spielbare Vorabversion der Hauptdownload. Alpha wird ignoriert. Die spielbare ZIP muss wie das Repo heißen, etwa `FS25_Beispiel.zip`. Genau eine PDF-Datei im Release erscheint als Handbuch. Ohne passende ZIP bleibt der Eintrag ohne Download.
 - Die README wird vollständig generiert. Für Änderungen am Aufbau bearbeite `catalog.py`. Mit `python3 catalog.py` lässt sich die Übersicht lokal erzeugen. Die Tests laufen offline mit `python3 -m unittest -v`.
 
 ## Website
@@ -32,16 +34,16 @@ Die GitHub Page verwendet dieselben öffentlichen Repos und Release-Dateien wie 
 
 ## Handbücher
 
-Bei einem stabilen Release mit passender Mod-ZIP und genau einer PDF-Datei erstellt `handbook.py` aus dem veröffentlichten Handbuch einen HTML-Artikel mit Kapiteln, Bildern, Listen und Tabellen. Im Fuhrpark öffnet **Handbuch lesen** den Artikel. **PDF laden** führt zum Original im GitHub-Release. Der Text lässt sich mit **A−** und **A+** anpassen. Logo und Titel bleiben beim Lesen sichtbar.
+Bei jedem gelisteten Release mit passender Mod-ZIP und genau einer PDF-Datei erstellt `handbook.py` aus dem veröffentlichten Handbuch einen HTML-Artikel mit Kapiteln, Bildern, Listen und Tabellen. Im Fuhrpark öffnet **Handbuch lesen** den Artikel. **PDF laden** führt zum Original im GitHub-Release. Der Text lässt sich mit **A−** und **A+** anpassen. Logo und Titel bleiben beim Lesen sichtbar.
 
 - Der Befehl `./aktualisieren` und der stündliche Lauf verarbeiten neue und geänderte Handbücher automatisch. Es ist keine zweite Textdatei nötig. Verwende wie bisher ein PDF mit auswählbarem Text und eingebetteten Abbildungen. Am besten funktionieren die R3D-Vorlagen mit Kapitelüberschriften, getrennten Textspalten, Tabellenzeilen und nummerierten Schritten.
-- Jedes Handbuch hat eine feste Adresse. Für neue Mods ist das `handbuch/<repo-name-in-kleinbuchstaben>/`. Die fünf ursprünglichen Kurzadressen stehen in `SLUGS` in `website.py`. Ein vorhandener Verweis wie `#seite-2` springt zum zugehörigen Abschnitt. Neue Kapitel sind per Inhaltsverzeichnis direkt verlinkbar.
+- Jedes Handbuch hat eine feste Adresse. Für neue Mods ist das `handbuch/<repo-name-in-kleinbuchstaben>/`. Bei parallel angebotener Vorabversion erhält deren Handbuch den Zusatz `-vorschau` am Ordnernamen. Die fünf ursprünglichen Kurzadressen stehen in `SLUGS` in `website.py`. Ein vorhandener Verweis wie `#seite-2` springt zum zugehörigen Abschnitt. Neue Kapitel sind per Inhaltsverzeichnis direkt verlinkbar.
 - Lege das PDF wie bisher im Release und möglichst zusätzlich unter `docs/` im zugehörigen Git-Tag ab. Der Generator bevorzugt diese Kopie bei identischer SHA-256-Prüfsumme. Andernfalls lädt er die veröffentlichte PDF-Datei. Ein Prüfsummenfehler oder eine fehlgeschlagene Konvertierung lässt den bisherigen veröffentlichten Stand bestehen.
 - Bei neuen Layouts nach dem Lauf besonders Lesereihenfolge, Tabellen und Bilder prüfen. Reine Scans enthalten keinen extrahierbaren Text. Der Generator führt keine Texterkennung durch. Für einen lokalen Test mit einem neuen Handbuch und einem Update dient `python3 -m unittest -v` mit installiertem Poppler.
 
 ## Downloadzahlen
 
-Bei jedem Lauf summiert die Übersicht pro Mod den GitHub-Zähler `download_count` für alle noch verfügbaren, vollständig hochgeladenen Dateien namens `<Repositoryname>.zip` in stabilen Releases. Der Downloadlink führt weiterhin nur zur aktuellen Version. Handbücher, Prüfsummen, andere Archive, Entwürfe und Vorabversionen zählen nicht mit.
+Bei jedem Lauf summiert die Übersicht pro Mod den GitHub-Zähler `download_count` für alle noch verfügbaren, vollständig hochgeladenen Dateien namens `<Repositoryname>.zip` in öffentlichen Releases einschließlich Betas. Handbücher, Prüfsummen, andere Archive, Entwürfe und Alpha-Versionen zählen nicht mit.
 
 Ein Mod mit veröffentlichter ZIP beginnt bei **0 Downloads**. Ohne veröffentlichte ZIP bleibt der Zähler ausgeblendet. Mehrere Downloads derselben Person und Testdownloads können mitzählen. Wenn eine Datei gelöscht oder ersetzt wird, kann die Summe sinken.
 

@@ -13,6 +13,11 @@ Hier findest du meine LS25-Mods für PC und Mac. Ein Klick auf das Bild oder den
 <td width="170"><a href="https://github.com/r3d42-git/FS25_R3DCenio4000/releases/download/v1.0.0/FS25_R3DCenio4000.zip"><strong>Mod-ZIP</strong></a> (16,4&nbsp;MB)<br><a href="https://github.com/r3d42-git/FS25_R3DCenio4000/releases/download/v1.0.0/Cenio-4000-2.pdf">Handbuch (PDF)</a><br><a href="https://github.com/r3d42-git/FS25_R3DCenio4000/releases/tag/v1.0.0">v1.0.0</a><br><strong>6&nbsp;Downloads</strong></td>
 </tr>
 <tr>
+<td width="220"><a href="https://github.com/r3d42-git/FS25_R3DCondor9002"><img width="220" src="https://raw.githubusercontent.com/r3d42-git/FS25_R3DCondor9002/main/docs/images/Heckfeld.png" alt="AMAZONE Condor 9002-2TC"></a></td>
+<td><a href="https://github.com/r3d42-git/FS25_R3DCondor9002"><strong>AMAZONE Condor 9002-2TC</strong></a><br>AMAZONE Condor 9002-2TC für LS25 · 9 m Direktsaat · Die Beta ist bereits funktionsfähig und einsatzbereit. Wir arbeiten weiter an der Maschine.</td>
+<td width="170"><strong>Beta</strong> · <a href="https://github.com/r3d42-git/FS25_R3DCondor9002/releases/tag/v0.9.0beta">v0.9.0beta</a><br><a href="https://github.com/r3d42-git/FS25_R3DCondor9002/releases/download/v0.9.0beta/FS25_R3DCondor9002.zip"><strong>Mod-ZIP</strong></a> (27,4&nbsp;MB)<br><a href="https://github.com/r3d42-git/FS25_R3DCondor9002/releases/download/v0.9.0beta/Condor-9002-2TC.pdf">Handbuch (PDF)</a><br><strong>0&nbsp;Downloads</strong></td>
+</tr>
+<tr>
 <td width="220"><a href="https://github.com/r3d42-git/FS25_R3DAnhaengerPack"><img width="220" src="https://raw.githubusercontent.com/r3d42-git/FS25_R3DAnhaengerPack/main/docs/images/TRIORD.png" alt="TRIORD R3D Anhänger-Pack"></a></td>
 <td><a href="https://github.com/r3d42-git/FS25_R3DAnhaengerPack"><strong>TRIORD R3D Anhänger-Pack</strong></a><br>Vier Dreiseitenkipper mit Tandem-, Tridem- oder Drehschemelfahrwerk für 15.000 bis 26.500 l.</td>
 <td width="170"><a href="https://github.com/r3d42-git/FS25_R3DAnhaengerPack/releases/download/v1.1.1/FS25_R3DAnhaengerPack.zip"><strong>Mod-ZIP</strong></a> (34,5&nbsp;MB)<br><a href="https://github.com/r3d42-git/FS25_R3DAnhaengerPack/releases/download/v1.1.1/R3D-Anhaenger-Pack.pdf">Handbuch (PDF)</a><br><a href="https://github.com/r3d42-git/FS25_R3DAnhaengerPack/releases/tag/v1.1.1">v1.1.1</a><br><strong>17&nbsp;Downloads</strong></td>
@@ -40,7 +45,7 @@ Hier findest du meine LS25-Mods für PC und Mac. Ein Klick auf das Bild oder den
 </tbody>
 </table>
 
-Die Zahlen zeigen, wie oft die jeweilige Mod-ZIP über alle stabilen Versionen hinweg heruntergeladen wurde. Sie werden stündlich aktualisiert.
+Die Zahlen zeigen, wie oft die jeweilige Mod-ZIP über alle gelisteten Versionen einschließlich früherer Releases heruntergeladen wurde. Sie werden stündlich aktualisiert.
 
 ## So installierst du einen Mod
 

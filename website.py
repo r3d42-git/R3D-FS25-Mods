@@ -75,7 +75,7 @@ def product(entry, out):
     files = entry["files"].copy()
     files.pop("digest", None)
     subtitle = entry["description"] or "Mod für den Landwirtschafts-Simulator 25."
-    specs = [files.get("tag", "In Entwicklung"), files.get("size")]
+    specs = [files.get("channel"), files.get("tag", "In Entwicklung"), files.get("size")]
     detail, alt = photo, title
     if name in FEATURES:
         subtitle, specs, filename, alt = FEATURES[name]
@@ -100,6 +100,10 @@ def card(mod):
     meta = [mod.get("tag", "In Entwicklung"), mod.get("size")]
     if "tag" in mod and "zip" not in mod:
         meta[1] = "ZIP ausstehend"
+    if mod.get("channel"):
+        meta.insert(0, mod["channel"])
+    elif mod.get("preview"):
+        meta.append(mod["preview"]["channel"] + " verfügbar")
     info = "<span>·</span>".join(escape(value) for value in meta if value)
     return (f'<a class="card" href="{escape(mod["repo"])}">'
             f'<div class="photo"><img alt="" src="{escape(mod["img"])}" loading="lazy"></div>'
@@ -133,7 +137,8 @@ def fetch_pdf(url, target):
 
 def manual(mod, digest, out):
     name = mod["name"]
-    path = "handbuch/" + SLUGS.get(name, name.lower()) + "/"
+    suffix = "-vorschau" if mod.get("alternate") else ""
+    path = "handbuch/" + SLUGS.get(name, name.lower()) + suffix + "/"
     folder = out / path
     folder.mkdir(parents=True)
     target = folder / "handbuch.pdf"
@@ -168,11 +173,16 @@ def build(entries, target):
         for file in ("grill.webp", "triquetta.svg", "triord.svg", "app.js", "style.css"):
             shutil.copyfile(WEB / file, out / file)
         mods = [product(entry, out) for entry in ordered]
-        if any("pdf" in mod for mod in mods):
-            add_reader(out)
-            for mod, entry in zip(mods, ordered):
-                if "pdf" in mod:
-                    mod["manual"] = manual(mod, entry["files"].get("digest"), out)
+        for mod, entry in zip(mods, ordered):
+            if entry.get("preview"):
+                mod["preview"] = entry["preview"].copy()
+                mod["preview"].pop("digest", None)
+            for key, data in (("files", mod), ("preview", mod.get("preview", {}))):
+                if "pdf" in data:
+                    if not (out / "reader.js").exists():
+                        add_reader(out)
+                    edition = dict(mod, **data, alternate=key == "preview")
+                    data["manual"] = manual(edition, entry[key].get("digest"), out)
         payload = json.dumps(mods, ensure_ascii=False).replace("<", r"\u003c")
         page = (WEB / "index.html").read_text(encoding="utf-8")
         page = page.replace('href="style.css"', f'href="style.css?v={sha256((out / "style.css").read_bytes()).hexdigest()[:12]}"')

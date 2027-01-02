@@ -54,6 +54,9 @@ def publish(mods):
     if api("user")["login"] != OWNER:
         raise RuntimeError(f"Bitte bei GitHub als {OWNER} anmelden.")
     for name in sorted(mods):
+        history = releases(name)
+        if history and all(channel(r) == "Alpha" for r in history):
+            continue
         repo = f"{OWNER}/{name}"
         missing = TOPICS - set(api(f"repos/{repo}/topics")["names"])
         if missing:
@@ -92,27 +95,42 @@ def uploaded_files(release):
             if asset["state"] == "uploaded" and asset["size"] > 0]
 
 
-def download_count(name):
+def channel(release):
+    """Use the publisher's tag or title, including compact tags like v0.9.0beta."""
+    label = release["tag_name"] + " " + (release.get("name") or "")
+    if re.search(r"(?<![a-z])alpha(?![a-z])", label, re.I):
+        return "Alpha"
+    if re.search(r"(?<![a-z])beta(?![a-z])", label, re.I):
+        return "Beta"
+    return "Vorabversion" if release["prerelease"] else ""
+
+
+def releases(name):
     pages = api(f"repos/{OWNER}/{name}/releases?per_page=100", pages=True)
+    return [release for page in pages for release in page if not release["draft"]]
+
+
+def download_count(name, history):
     # A release can move between pages while new versions are published.
     counts = {}
-    for page in pages:
-        for release in page:
-            if release["draft"] or release["prerelease"]:
-                continue
-            for asset in uploaded_files(release):
-                if asset["name"] == name + ".zip":
-                    counts[asset["id"]] = asset["download_count"]
+    for release in history:
+        if channel(release) == "Alpha":
+            continue
+        for asset in uploaded_files(release):
+            if asset["name"] == name + ".zip":
+                counts[asset["id"]] = asset["download_count"]
     return sum(counts.values()) if counts else None
 
 
 def release_data(name, release):
-    if not release or release["draft"] or release["prerelease"]:
+    if not release or release["draft"] or channel(release) == "Alpha":
         return {}
     base = f"https://github.com/{OWNER}/{name}/releases"
     tag = release["tag_name"]
     encoded = quote(tag, safe="")
     data = {"tag": tag, "release": f"{base}/tag/{encoded}"}
+    if channel(release):
+        data["channel"] = channel(release)
     if release.get("published_at"):
         data["date"] = date.fromisoformat(release["published_at"][:10]).strftime("%d.%m.%Y")
     files = {a["name"]: a["size"] for a in uploaded_files(release)}
@@ -132,8 +150,10 @@ def release_data(name, release):
 
 def downloads(data):
     if not data:
-        return "Noch keine stabile Version"
+        return "In Entwicklung"
     version = f'<a href="{data["release"]}">{html.escape(data["tag"])}</a>'
+    if data.get("channel"):
+        version = f'<strong>{data["channel"]}</strong> · {version}'
     if "zip" not in data:
         return version + "<br>Mod-ZIP ausstehend"
     size = data["size"].replace(" ", "&nbsp;")
@@ -141,6 +161,8 @@ def downloads(data):
     if "pdf" in data:
         links.append(f'<a href="{data["pdf"]}">Handbuch (PDF)</a>')
     links.append(version)
+    if data.get("channel"):
+        links.insert(0, links.pop())
     return "<br>".join(links)
 
 
@@ -148,12 +170,24 @@ def collect(mods):
     entries = []
     for name, repo in mods.items():
         title, image, release = details(repo)
+        history = releases(name)
+        if not release and history and all(channel(r) == "Alpha" for r in history):
+            continue
+        files = release_data(name, release)
+        # Keep GitHub Latest as the default. Also show the newest playable
+        # preview until a later stable release supersedes it.
+        since = (release or {}).get("published_at") or ""
+        previews = [r for r in history if channel(r) not in ("", "Alpha")
+                    and (r.get("published_at") or "") > since
+                    and any(a["name"] == name + ".zip" for a in uploaded_files(r))]
+        preview = release_data(name, max(previews, key=lambda r: r["published_at"], default=None))
         entries.append({
             "name": name, "title": title, "image": image,
             "branch": repo["default_branch"], "topics": repo.get("topics", []),
             "description": NOTES.get(name) or repo.get("description") or "",
             "repo": f"https://github.com/{OWNER}/{name}",
-            "files": release_data(name, release), "count": download_count(name),
+            "files": files or preview, "preview": preview if files else {},
+            "count": download_count(name, history),
         })
     return entries
 
@@ -163,6 +197,8 @@ def render(entries):
     for entry in entries:
         image, count = entry["image"], entry["count"]
         links = downloads(entry["files"])
+        if entry.get("preview"):
+            links += "<br><br>" + downloads(entry["preview"])
         if count is not None:
             number = f"{count:,}".replace(",", ".")
             label = "Download" if count == 1 else "Downloads"
@@ -188,7 +224,7 @@ Hier findest du meine LS25-Mods für PC und Mac. Ein Klick auf das Bild oder den
 </tbody>
 </table>
 
-Die Zahlen zeigen, wie oft die jeweilige Mod-ZIP über alle stabilen Versionen hinweg heruntergeladen wurde. Sie werden stündlich aktualisiert.
+Die Zahlen zeigen, wie oft die jeweilige Mod-ZIP über alle gelisteten Versionen einschließlich früherer Releases heruntergeladen wurde. Sie werden stündlich aktualisiert.
 
 ## So installierst du einen Mod
 

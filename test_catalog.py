@@ -64,14 +64,14 @@ class CatalogTests(unittest.TestCase):
         self.assertNotIn("/v1.0/", page)
 
     @patch("catalog.api")
-    def test_only_complete_stable_mod_zips(self, api):
-        excluded = [dict(release(), draft=True), dict(release(), prerelease=True)]
+    def test_only_complete_public_non_alpha_mod_zips(self, api):
+        excluded = [dict(release(), draft=True), dict(release(), prerelease=True, tag_name="v1alpha")]
         for change in ({"state": "starter"}, {"name": "other.zip"}, {"size": 0}):
             candidate = release()
             candidate["assets"][0].update(change)
             excluded.append(candidate)
         api.return_value = [excluded]
-        self.assertIsNone(c.download_count("FS25_Neu"))
+        self.assertIsNone(c.download_count("FS25_Neu", c.releases("FS25_Neu")))
 
     @patch("catalog.api")
     def test_counter_refresh_and_zero(self, api):
@@ -88,17 +88,53 @@ class CatalogTests(unittest.TestCase):
             c.render(c.collect({"FS25_Neu": repo()}))
 
     def test_unavailable_assets(self):
-        for state in ("draft", "prerelease"):
-            self.assertNotIn("/download/", c.downloads(c.release_data("FS25_Neu", dict(release(), **{state: True}))))
+        self.assertFalse(c.release_data("FS25_Neu", dict(release(), draft=True)))
         for change in ({"state": "starter"}, {"name": "other.zip"}, {"size": 0}):
             candidate = release()
             candidate["assets"][0].update(change)
             self.assertNotIn("/download/", c.downloads(c.release_data("FS25_Neu", candidate)))
 
+    @patch("catalog.api")
+    def test_beta_with_newer_alpha_draft_and_incomplete_upload(self, api):
+        beta = dict(release(), tag_name="v0.9.0beta", prerelease=True, published_at="2027-01-02")
+        alpha = dict(beta, tag_name="v2.0-ALPHA.2", published_at="2027-01-03")
+        draft = dict(beta, draft=True, tag_name="v3-beta", published_at="2027-01-04")
+        partial = dict(beta, tag_name="v4-beta", assets=[], published_at="2027-01-05")
+        api.side_effect = [None, None, [[alpha, draft], [partial, beta]]]
+        page = c.render(c.collect({"FS25_Neu": repo()}))
+        for item in ("<strong>Beta</strong>", "/v0.9.0beta/FS25_Neu.zip",
+                     "/v0.9.0beta/Handbuch%202.pdf", "1&nbsp;Download"):
+            self.assertIn(item, page)
+        for tag in (alpha, draft, partial):
+            self.assertNotIn(tag["tag_name"], page)
+
+    @patch("catalog.api")
+    def test_stable_and_beta_then_stable_update(self, api):
+        stable = dict(release(), published_at="2027-01-02")
+        beta = dict(release(), tag_name="v2.1", name="Neue Beta", prerelease=True, published_at="2027-01-03")
+        beta["assets"][0].update(id=42, download_count=3)
+        api.side_effect = [stable, None, [[stable, beta]]] * 2
+        row, = c.collect({"FS25_Neu": repo()})
+        self.assertEqual(row["files"]["tag"], "v2.0")
+        self.assertEqual(row["preview"]["channel"], "Beta")
+        self.assertEqual(row["count"], 4)
+        self.assertIn("/v2.1/FS25_Neu.zip", c.render([row]))
+        stable.update(tag_name="v2.2", published_at="2027-01-04")
+        row, = c.collect({"FS25_Neu": repo()})
+        self.assertFalse(row["preview"])
+        self.assertNotIn("v2.1", c.render([row]))
+
+    @patch("catalog.api")
+    def test_alpha_only_not_listed(self, api):
+        alpha = dict(release(), prerelease=True, name="Alpha 1")
+        api.side_effect = [None, None, [[alpha]]]
+        self.assertEqual(c.collect({"FS25_Neu": repo()}), [])
+        self.assertFalse(c.release_data("FS25_Neu", alpha))
+
     @patch("catalog.subprocess.run")
     @patch("catalog.api")
     def test_only_missing_topics_and_immediate_run(self, api, run):
-        api.side_effect = [{"login": c.OWNER}, {"names": ["other", "ls25"]},
+        api.side_effect = [{"login": c.OWNER}, [[]], {"names": ["other", "ls25"]},
                            {"names": [*c.TOPICS, "other"]}, {"state": "disabled_inactivity"}]
         with patch("builtins.print"):
             c.publish({"FS25_Neu": repo()})

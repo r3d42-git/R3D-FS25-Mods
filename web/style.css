@@ -134,6 +134,7 @@ body:has(dialog[open]) { overflow:hidden }
 .actions { display:flex; flex-wrap:wrap; gap:16px 22px; align-items:center }
 .plain { font-weight:600 }
 .actions .cta { font-size:16px }
+#preview { margin-top:1.2rem; padding-top:1rem; border-top:1px solid #bbb }
 .sheet .specs { margin:12px 0; font-size:17px }
 
 @media(min-width:1600px) { .hero .visual { mask-image:linear-gradient(90deg,black 93%,transparent) }

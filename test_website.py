@@ -56,6 +56,23 @@ class WebsiteTests(unittest.TestCase):
         self.assertNotIn("v2.0", self.html)
 
     @patch("website.fetch_pdf")
+    def test_beta_manual_separate_from_stable(self, fetch):
+        fetch.side_effect = lambda url, path: path.write_bytes(sample_pdf("Montage der Maschine"))
+        beta = catalog.release_data("FS25_Neu", dict(release(), tag_name="v2.1beta", prerelease=True))
+        stable = catalog.release_data("FS25_Neu", release())
+        mod, = self.generate([entry(files=beta)])
+        self.assertEqual(mod["channel"], "Beta")
+        self.assertIn("Beta<span>·</span>v2.1beta", self.html)
+        self.assertEqual(mod["manual"], "handbuch/fs25_neu/")
+        mod, = self.generate([entry(files=stable, preview=beta)])
+        self.assertIn("Beta verfügbar", self.html)
+        self.assertNotEqual(mod["manual"], mod["preview"]["manual"])
+        for edition in (mod, mod["preview"]):
+            page = (self.out / edition["manual"] / "index.html").read_text()
+            self.assertIn(edition["tag"], page)
+            self.assertIn(edition["pdf"], page)
+
+    @patch("website.fetch_pdf")
     def test_manual_link_and_update(self, fetch):
         def contents(url, target):
             target.write_bytes(self.content)

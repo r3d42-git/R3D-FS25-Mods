@@ -40,7 +40,7 @@ function show(mod) {
   find("#detailpic").alt = mod.detailAlt;
   find("#modal-title").textContent = mod.title;
   find(".sheet .meta").textContent = mod.tag
-    ? [mod.tag, mod.date, mod.zip ? "" : "ZIP ausstehend"].filter(Boolean).join("  ·  ")
+    ? [mod.channel, mod.tag, mod.date, mod.zip ? "" : "ZIP ausstehend"].filter(Boolean).join("  ·  ")
     : "In Entwicklung";
   find(".sheet p").textContent = mod.description;
   const zip = find(".actions .cta");
@@ -48,7 +48,7 @@ function show(mod) {
   zip.hidden = !mod.zip;
   pdf.hidden = !mod.manual;
   if (mod.zip) {
-    zip.textContent = "Mod-ZIP laden · " + mod.size;
+    zip.textContent = (mod.channel ? mod.channel + "-ZIP" : "Mod-ZIP") + " laden · " + mod.size;
     zip.href = mod.zip;
   } else {
     zip.removeAttribute("href");
@@ -56,6 +56,18 @@ function show(mod) {
   if (mod.manual) pdf.href = mod.manual;
   else pdf.removeAttribute("href");
   find("#repo").href = mod.repo;
+  const preview = mod.preview;
+  find("#preview").hidden = !preview;
+  const previewZip = find("#preview-zip");
+  const previewManual = find("#preview-manual");
+  previewZip.removeAttribute("href");
+  previewManual.removeAttribute("href");
+  if (preview) {
+    previewZip.textContent = preview.channel + "-ZIP laden · " + preview.tag;
+    previewZip.href = preview.zip;
+    previewManual.hidden = !preview.manual;
+    if (preview.manual) previewManual.href = preview.manual;
+  }
   dialog.showModal();
   dialog.scrollTop = 0;
 }
